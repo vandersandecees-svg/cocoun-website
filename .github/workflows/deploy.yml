@@ -20,4 +20,5 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --global vercel@latest
       # Uploadt de broncode; Vercel bouwt de site zelf (zoals bij de vorige deploys)
-      - run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+      # Dit account mag geen productie-deploy maken: maak een preview, die daarna gepromoot wordt
+      - run: vercel deploy --yes --target=preview --token="$VERCEL_TOKEN"
