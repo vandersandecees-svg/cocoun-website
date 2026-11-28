@@ -89,15 +89,14 @@ const SKIP_PREFIX = ['/_astro/', '/images/', '/favicon', '/sitemap', '/en/', '/f
 
 export function translatePage(html, dict, lang, missing) {
   const tr = (s) => { if (dict[s] != null) return dict[s]; missing?.add(s); return s; };
+  // Interne links krijgen het taalvoorvoegsel, behalve de taalkeuzelinks (data-lang)
+  const prefix = (h) => h.replace(/<[a-zA-Z][^>]*>/g, (tag) => /\sdata-lang[\s=>]/.test(tag) ? tag
+    : tag.replace(/(\s(?:href|action)=")(\/[^"]*)"/g, (all, a, url) =>
+      SKIP_PREFIX.some((p) => url.startsWith(p)) ? all : `${a}/${lang}${url}"`));
   let out = segments(html).map((seg) => {
-    if (seg.kind === 'unit') return seg.pre + tr(seg.s) + seg.post;
-    if (!seg.s.startsWith('<')) return seg.s;
-    let tag = seg.s.replace(attrRe, (all, a, v) => (hasWords(v) ? ` ${a}="${tr(v)}"` : all));
-    if (!/\sdata-lang=/.test(tag)) {
-      tag = tag.replace(/(\s(?:href|action)=")(\/[^"]*)"/g, (all, a, url) =>
-        SKIP_PREFIX.some((p) => url.startsWith(p)) ? all : `${a}/${lang}${url}"`);
-    }
-    return tag;
+    if (seg.kind === 'unit') return prefix(seg.pre + tr(seg.s) + seg.post);
+    if (!seg.s.startsWith('<')) return prefix(seg.s);
+    return prefix(seg.s.replace(attrRe, (all, a, v) => (hasWords(v) ? ` ${a}="${tr(v)}"` : all)));
   }).join('');
   out = out.replace(metaRe, (all, a, v, c) => a + tr(v) + c).replace(titleRe, (all, a, v, c) => a + tr(v) + c);
   out = out.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
