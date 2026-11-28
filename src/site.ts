@@ -22,10 +22,10 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/therapie/', label: 'Therapie' },
-  { href: '/aanbod/', label: 'Aanbod' },
-  { href: '/lezingen-en-workshops/', label: 'Lezingen & workshops' },
   { href: '/over-mij/', label: 'Over mij' },
+  { href: '/aanbod/', label: 'Aanbod' },
+  { href: '/therapie/', label: 'Therapie' },
+  { href: '/lezingen-en-workshops/', label: 'Lezingen & workshops' },
   { href: '/samenwerkingen/', label: 'Samenwerkingen' },
   { href: '/blog/', label: 'Blog' },
 ];
