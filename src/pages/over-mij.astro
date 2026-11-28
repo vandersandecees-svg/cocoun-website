@@ -1,0 +1,81 @@
+---
+import Img from '../components/Img.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+const opleidingen = [
+  'Arbeids- en organisatiepsychologie, Open Universiteit',
+  'Systeemcounselor, Interactie-Academie',
+  'Attachment Based Family Therapy (ABFT), KU Leuven',
+  'Cognitieve gedragstherapie, Forta Opleidingen',
+  'EMDR, Forta Opleidingen',
+  'Schematherapie, Forta Opleidingen',
+  'Acceptance and Commitment Therapy (ACT), Forta Opleidingen',
+];
+---
+<Base title="Over Anne-Lize Stassen, psychotherapeut in Tongeren" description="Anne-Lize Stassen, psychotherapeut in Tongeren. Begeleiding voor kinderen, jongeren, volwassenen, koppels en families.">
+  <section class="page-head">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Over mij</span>
+        <h1>Anne-Lize Stassen</h1>
+        <p class="lead">Psychotherapeut in Tongeren. Ik begeleid kinderen, jongeren, volwassenen, koppels en families om sterker te staan in hun relaties en omgeving.</p>
+        <p>Of het nu gaat om stress, onzekerheid, moeilijkheden in je relatie of gezin, of een belangrijke keuze: samen zoeken we wat jou of jullie verder helpt.</p>
+        <p><strong>Begeleiding in het Nederlands, Frans en Engels</strong>, in mijn praktijk of online via Microsoft Teams.</p>
+      </div>
+      <Img src={"/images/anne-lize.webp"} alt="Portret van Anne-Lize Stassen" style="aspect-ratio:4/5;max-width:380px;justify-self:center" />
+    </div>
+  </section>
+  <section class="section deep" id="internationaal">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Internationaal en meertalig</span>
+        <h2>Twintig jaar ervaring binnen de Europese Scholen</h2>
+        <p class="lead">Verbinding over taal- en cultuurgrenzen heen.</p>
+        <p>Ik werkte twintig jaar binnen de Europese Scholen: eerst als pedagogisch adviseur, daarna als zelfstandig psychotherapeut. Vandaag sta ik op de lijst van psychotherapeuten die ter beschikking wordt gesteld aan de gemeenschap van alle Europese Scholen. Ouders, leerlingen, leerkrachten en medewerkers kunnen mij zo rechtstreeks vinden. Mol is daarbij slechts één van de vele scholen: ik werk samen met meerdere Europese Scholen. Een voormalig directeur van de Europese Scholen steunt dit initiatief.</p>
+        <p>Ik ken de rijkdom en de uitdagingen van een meertalige, internationale omgeving. Ook expats, internationale gezinnen en professionals die hulp zoeken in hun eigen of een vertrouwde taal zijn welkom.</p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/">Maak een afspraak</a><a class="btn btn-ghost" style="color:#f4efe6" href="/samenwerkingen/">Alle samenwerkingen</a></div>
+      </div>
+      <div class="card">
+        <h3>Waarbij kan ik helpen?</h3>
+        <ul class="prose" style="padding-left:1.1em;margin:0">
+          <li style="font-size:1rem">Emotioneel welzijn en persoonlijke groei</li>
+          <li style="font-size:1rem">Opvoeding en gezin</li>
+          <li style="font-size:1rem">Uitdagingen op school of op het werk</li>
+          <li style="font-size:1rem">Identiteit in een multiculturele omgeving</li>
+          <li style="font-size:1rem">Communicatie en relaties</li>
+          <li style="font-size:1rem">Verhuizen en internationale mobiliteit</li>
+          <li style="font-size:1rem">Veerkracht en draagkracht</li>
+        </ul>
+        <p style="margin-top:12px"><strong>Nederlands · Français · English</strong><br />In Tongeren of online via Teams</p>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap split" style="align-items:start">
+      <div class="prose">
+        <p>Soms voel je dat het niet goed gaat, maar is het moeilijk om te begrijpen waarom. Je blijft piekeren, twijfelen of loopt vast in jezelf of in je relaties. Samen staan we stil bij wat er speelt, zodat er opnieuw ruimte kan ontstaan voor rust, verbinding en richting.</p>
+        <p>Ik heb een achtergrond in psychologie en cognitieve gedragstherapie en werk op een betrokken en praktische manier. Mijn aanpak richt zich niet alleen op jou, maar ook op je omgeving en je relaties.</p>
+        <p>Mijn jaren binnen de Europese Scholen hebben mijn kijk op jongeren, gezinnen en hun uitdagingen sterk gevormd. Op 1 april 2016 startte ik Cocoun. Tien jaar later heb ik een bloeiende praktijk en mag ik elke dag doen wat mij energie geeft.</p>
+        <p>Wat je van mij mag verwachten? Een veilige plek waar je jezelf kan zijn, zonder oordeel. Waar we samen zoeken naar wat voor jou werkt, op jouw tempo.</p>
+        <p><em>Anne-Lize</em></p>
+      </div>
+      <div class="card">
+        <h3>Opleidingen</h3>
+        <ul class="prose" style="padding-left:1.1em;margin:0">{opleidingen.map((o) => <li style="font-size:1rem">{o}</li>)}</ul>
+        <h3 style="margin-top:1em">Samenwerkingen</h3>
+        <p>Cocoun werkt samen met de Europese Scholen, met Ameno HR voor ondernemers en teams, en met de ZorgToren in Geel. <a href="/samenwerkingen/">Bekijk alle samenwerkingen</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Veelgestelde vragen</h2>
+      <details class="faq"><summary>Hoe lang duurt een sessie?</summary><p>Een sessie duurt 55 minuten.</p></details>
+      <details class="faq"><summary>Hoe lang duurt een traject?</summary><p>Na het intakegesprek bekijken we samen hoe we de begeleiding het best aanpakken. De begeleiding is eindig: het doel is dat je handvatten krijgt en zelf verder kan.</p></details>
+      <details class="faq"><summary>Kan ik met mijn tiener langskomen?</summary><p>Ja. Ouders mogen gerust de eerste stap zetten. Samen bekijken we wat past.</p></details>
+      <details class="faq"><summary>Ik woon in Maastricht. Kan ik langskomen?</summary><p>Ja, als je naar Tongeren kan komen. Er is geen vestiging in Maastricht.</p></details>
+      <details class="faq"><summary>Kan ik mijn afspraak kosteloos annuleren?</summary><p>Ja, tot 24 uur op voorhand. Bij een latere of niet-verantwoorde annulering, of als je niet komt opdagen, wordt een derde van de prijs van een consult aangerekend.</p></details>
+      <div class="btns"><a class="btn btn-primary" href="/contact/">Maak een afspraak</a></div>
+    </div>
+  </section>
+</Base>

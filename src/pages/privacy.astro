@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Privacyverklaring" description="Hoe Cocoun omgaat met je persoonsgegevens, op de website en in de praktijk.">
+  <article class="wrap narrow prose" style="padding:56px 20px 96px">
+    <span class="eyebrow">Privacy</span>
+    <h1>Privacyverklaring</h1>
+    <p class="lead">Ontwerp, nog na te kijken door Anne-Lize. Je privacy en je vertrouwen staan centraal in mijn werk.</p>
+    <h2>Wie is verantwoordelijk?</h2>
+    <p>Cocoun, {site.owner}, {site.street}, {site.city}, ondernemingsnummer {site.vat}. Vragen over privacy kan je sturen naar <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Deze website</h2>
+    <ul>
+      <li>Deze website plaatst geen cookies en gebruikt geen trackers of advertentienetwerken.</li>
+      <li>Er worden geen formulieren op de website bewaard. Het contactformulier opent je eigen e-mailprogramma.</li>
+      <li>De hostingpartij registreert technische gegevens (zoals IP-adres en tijdstip) om de website veilig te laten werken. Die worden niet gebruikt om je te volgen.</li>
+    </ul>
+    <h2>Als je contact opneemt</h2>
+    <p>Als je mailt of belt, gebruik ik je naam, contactgegevens en bericht enkel om je te antwoorden en een afspraak in te plannen. Als er geen begeleiding volgt, verwijder ik die gegevens binnen het jaar.</p>
+    <h2>Als je cliënt bent</h2>
+    <p>Wat je in de gesprekken vertelt, valt onder het beroepsgeheim. Gegevens over je gezondheid zijn bijzondere persoonsgegevens: ik bewaar ze enkel in je cliëntdossier, zo lang als de wet voor zorgdossiers voorschrijft, en deel ze niet met derden zonder jouw toestemming, tenzij de wet dat verplicht.</p>
+    <h2>Jouw rechten</h2>
+    <p>Je kan je gegevens inkijken, laten verbeteren of laten verwijderen waar de wet dat toelaat. Ben je niet tevreden over hoe ik met je gegevens omga, dan kan je terecht bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener" target="_blank">Gegevensbeschermingsautoriteit</a>.</p>
+  </article>
+</Base>

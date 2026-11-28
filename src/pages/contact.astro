@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Contact & afspraak" description="Maak een afspraak bij Cocoun, psychotherapie en coaching in Tongeren. Telefoon 0473 77 87 93 of via e-mail. Antwoord binnen 2 werkdagen.">
+  <section class="page-head"><div class="wrap"><span class="eyebrow">Contact</span><h1>Maak een afspraak</h1><p class="lead narrow">Nieuwe cliënten starten met een gratis kennismakingsgesprek van ongeveer 15 minuten. Kies hieronder een moment dat je past. Heb je een vraag over een lezing of workshop, gebruik dan het formulier verderop.</p></div></section>
+  <section style="padding-bottom:56px">
+    <div class="wrap">
+      <div class="card booking">
+        <div class="teams-note">
+          <strong>Kennismaken gebeurt bij voorkeur via Microsoft Teams.</strong>
+          <span>Je krijgt na bevestiging een link per e-mail; je hoeft niets te installeren. Liever gewoon telefonisch? Vink dat hieronder aan.</span>
+          <span class="confirm-note">Let op: een gekozen moment is pas vastgelegd als Anne-Lize het heeft geaccepteerd. Op dat moment krijg je een bevestigingsmail. <strong>Zonder bevestigingsmail is je gesprek nog niet vastgelegd.</strong></span>
+        </div>
+        <h2 class="booking-title">Kies een moment voor je kennismakingsgesprek</h2>
+        <p class="legend"><span class="dot free"></span> vrij <span class="dot taken"></span> bezet</p>
+        <div class="week-nav"><button type="button" class="wk" id="wk-prev" aria-label="Vorige week">‹</button><span id="wk-label"></span><button type="button" class="wk" id="wk-next" aria-label="Volgende week">›</button></div>
+        <div class="days" id="days" role="list"></div>
+        <form class="form booking-form" id="book-form" hidden novalidate>
+          <p class="chosen" id="chosen"></p>
+          <div class="row2">
+            <label>Je naam *<input name="naam" required autocomplete="name" /></label>
+            <label>E-mail *<input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <label>Telefoon *<input name="telefoon" type="tel" required autocomplete="tel" /></label>
+          <label class="opt"><input type="checkbox" name="telefonisch" id="telefonisch" /> <span>Ik wil het kennismakingsgesprek liever <strong>enkel telefonisch</strong>, niet via Teams.</span></label>
+          <label>Waarvoor wil je kennismaken? (optioneel)<textarea name="bericht" rows="3"></textarea>
+            <span class="hint">Een paar woorden volstaan. Persoonlijke details bespreken we liever in het gesprek.</span>
+          </label>
+          <p class="form-error" id="book-err" role="alert" hidden>Vul je naam, e-mail en telefoon in.</p>
+          <button class="btn btn-primary" type="submit">Vraag dit moment aan</button>
+          <p class="hint" style="margin:0">Dit is een aanvraag, nog geen afspraak. Je gesprek is pas vastgelegd wanneer je de bevestigingsmail van Anne-Lize ontvangt.</p>
+        </form>
+        <div id="i18n" hidden>
+          <span data-k="chosen">Gekozen moment:</span><span data-k="at">om</span><span data-k="free">vrij</span><span data-k="taken">bezet</span>
+          <span data-k="doneTeams">Je vroeg een kennismakingsgesprek via Microsoft Teams aan op</span>
+          <span data-k="donePhone">Je vroeg een telefonisch kennismakingsgesprek aan op</span>
+          <span data-k="doneTeamsEnd">Anne-Lize bekijkt je aanvraag. Zodra ze bevestigd is, krijg je een e-mail met de Teams-link.</span>
+          <span data-k="donePhoneEnd">Anne-Lize bekijkt je aanvraag. Zodra ze bevestigd is, krijg je een e-mail.</span>
+        </div>
+        <div class="done" id="book-done" hidden>
+          <h3>Bedankt, je aanvraag is verstuurd</h3>
+          <p><strong>Je gesprek is nog niet vastgelegd.</strong> Dat gebeurt pas wanneer Anne-Lize je aanvraag accepteert; je krijgt dan een bevestigingsmail.</p>
+          <p id="book-done-text"></p>
+          <p class="hint">Voorbeeldversie: er is nog niets verstuurd of bewaard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:96px">
+    <div class="wrap"><h2 style="margin-bottom:24px">Een andere vraag?</h2></div>
+    <div class="wrap split" style="align-items:start">
+      <div class="card">
+        <form class="form" id="contact-form">
+          <label>Waarover gaat het?
+            <select name="onderwerp" id="onderwerp">
+              <option value="afspraak">Een afspraak (bestaande cliënt)</option>
+              <option value="lezing">Een lezing of workshop</option>
+              <option value="vraag">Een andere vraag</option>
+            </select>
+          </label>
+          <label>Je naam<input name="naam" required autocomplete="name" /></label>
+          <label>Telefoon of e-mail waarop ik je kan bereiken<input name="bereik" required autocomplete="tel" /></label>
+          <label>Je bericht<textarea name="bericht" rows="5" required></textarea>
+            <span class="hint">Een korte vraag volstaat. Persoonlijke details bespreken we liever in het eerste gesprek.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Verstuur via e-mail</button>
+          <p class="hint" style="margin:0">Je bericht wordt niet op deze website bewaard: de knop opent je eigen e-mailprogramma met een bericht aan {site.email}.</p>
+        </form>
+      </div>
+      <div>
+        <ul class="info-list">
+          <li><span>Telefoon</span><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><span>E-mail</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>Praktijk</span>{site.street}, {site.city}<a href={site.mapsUrl} rel="noopener" target="_blank">Open in Google Maps</a></li>
+          <li><span>Voor wie</span>Kinderen, jongeren, volwassenen, koppels en families. Ook cliënten uit Nederlands Limburg, zoals Maastricht, zijn welkom.</li>
+        </ul>
+        <div class="card" style="margin-top:28px;background:var(--sage-soft);border-color:transparent">
+          <h3>In nood?</h3>
+          <p>Cocoun is geen crisisdienst. Heb je dringend hulp nodig, bel dan de Zelfmoordlijn op 1813 of je huisarts. Bij levensgevaar: 112.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const sel = document.getElementById('onderwerp') as HTMLSelectElement;
+    const q = new URLSearchParams(location.search).get('onderwerp');
+    if (q && [...sel.options].some((o) => o.value === q)) sel.value = q;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const labels: Record<string, string> = { afspraak: 'Afspraak', lezing: 'Lezing of workshop', vraag: 'Vraag' };
+      const subject = `${labels[String(d.get('onderwerp'))]} via cocoun.be: ${d.get('naam')}`;
+      const body = `${d.get('bericht')}\n\nNaam: ${d.get('naam')}\nBereikbaar via: ${d.get('bereik')}`;
+      location.href = `mailto:info@cocoun.be?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Demo: kennismakingsmomenten. Later komen deze uit de beschikbaarheid die Anne-Lize instelt.
+    const daysEl = document.getElementById('days')!;
+    const bookForm = document.getElementById('book-form') as HTMLFormElement;
+    const chosenEl = document.getElementById('chosen')!;
+    const T = (k: string) => document.querySelector(`#i18n [data-k="${k}"]`)!.textContent!.trim();
+    const loc = ({ en: 'en-GB', fr: 'fr-BE' } as Record<string, string>)[document.documentElement.lang] ?? 'nl-BE';
+    const times = ['09:00', '12:30', '17:00', '17:30', '18:00'];
+    const fmtDay = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' });
+    let chosen = '';
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const fmtShort = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'numeric' });
+    const fmtWeek = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' });
+    const monday = new Date(start); monday.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    if (start.getDay() === 0 || start.getDay() === 6 || start.getDay() === 5) monday.setDate(monday.getDate() + 7);
+    let week = 0;
+    const render = () => {
+      daysEl.innerHTML = '';
+      const m = new Date(monday); m.setDate(monday.getDate() + week * 7);
+      const f = new Date(m); f.setDate(m.getDate() + 4);
+      document.getElementById('wk-label')!.textContent = `${fmtWeek.format(m)} – ${fmtWeek.format(f)}`;
+      (document.getElementById('wk-prev') as HTMLButtonElement).disabled = week === 0;
+      (document.getElementById('wk-next') as HTMLButtonElement).disabled = week === 2;
+      for (let k = 0; k < 5; k++) {
+        const d = new Date(m); d.setDate(m.getDate() + k);
+        const col = document.createElement('div'); col.className = 'day'; col.setAttribute('role', 'listitem');
+        const h = document.createElement('h4'); h.textContent = fmtShort.format(d); h.title = fmtDay.format(d); col.appendChild(h);
+        times.forEach((t, j) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = t;
+          const past = d <= start;
+          const taken = past || (d.getDate() * 7 + j * 3) % 5 < 2;
+          const label = `${fmtDay.format(d)} ${t}`;
+          if (taken) { b.disabled = true; b.classList.add('taken'); b.setAttribute('aria-label', `${label}, ${T('taken')}`); }
+          else b.setAttribute('aria-label', `${label}, ${T('free')}`);
+          if (chosen === `${fmtDay.format(d)} ${T('at')} ${t}`) b.classList.add('sel');
+          b.addEventListener('click', () => {
+            daysEl.querySelectorAll('.slot.sel').forEach((x) => x.classList.remove('sel'));
+            b.classList.add('sel');
+            chosen = `${fmtDay.format(d)} ${T('at')} ${t}`;
+            chosenEl.innerHTML = `${T('chosen')} <strong>${chosen}</strong>`;
+            bookForm.hidden = false;
+            bookForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          col.appendChild(b);
+        });
+        daysEl.appendChild(col);
+      }
+    };
+    document.getElementById('wk-prev')!.addEventListener('click', () => { if (week > 0) { week--; render(); } });
+    document.getElementById('wk-next')!.addEventListener('click', () => { if (week < 2) { week++; render(); } });
+    render();
+    bookForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const missing = [...bookForm.querySelectorAll<HTMLInputElement>('[required]')].filter((x) => !x.value.trim());
+      bookForm.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+      missing.forEach((x) => x.setAttribute('aria-invalid', 'true'));
+      document.getElementById('book-err')!.hidden = missing.length === 0;
+      if (missing.length) { missing[0].focus(); return; }
+      const tel = (document.getElementById('telefonisch') as HTMLInputElement).checked;
+      document.getElementById('book-done-text')!.textContent =
+        `${T(tel ? 'donePhone' : 'doneTeams')} ${chosen}. ${T(tel ? 'donePhoneEnd' : 'doneTeamsEnd')}`;
+      bookForm.hidden = true;
+      daysEl.hidden = true;
+      document.querySelector<HTMLElement>('.week-nav')!.hidden = true;
+      document.getElementById('book-done')!.hidden = false;
+    });
+  </script>
+  <style is:global>
+    [hidden] { display: none !important; }
+    .booking { padding: 28px; }
+    .teams-note { display: grid; gap: 4px; background: var(--sage-soft); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 22px; }
+    .confirm-note { margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.08); }
+    .booking-title { font-size: 1.3rem; margin: 0 0 4px; }
+    .legend { display: flex; align-items: center; gap: 8px; color: var(--muted, #666); font-size: .9rem; margin: 0 0 16px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot.free { background: #dcebdc; border: 1px solid #5f8a5f; }
+    .dot.taken { background: #eee; border: 1px solid #bbb; margin-left: 10px; }
+    .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 620px; }
+    .week-nav { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-weight: 600; font-size: .95rem; }
+    .wk { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+    .wk:disabled { opacity: .35; cursor: default; }
+    .day { display: grid; gap: 5px; align-content: start; }
+    .day h4 { margin: 0 0 2px; font-size: .8rem; text-align: center; font-family: var(--sans); }
+    .slot { border: 1px solid #5f8a5f; background: #dcebdc; color: #2f4f2f; border-radius: 6px; padding: 5px 2px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .slot:hover:not(:disabled) { background: #c6dfc6; }
+    .slot.sel { background: #3f6e3f; color: #fff; border-color: #3f6e3f; }
+    .slot.taken { background: #f1f1f1; border-color: #d4d4d4; color: #999; text-decoration: line-through; cursor: not-allowed; }
+    .booking-form { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+    .booking-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .booking-form .opt { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+    .booking-form .opt input { width: auto; margin-top: 4px; }
+    .form [aria-invalid="true"] { border-color: #9b3d2e; }
+    .form-error { color: #9b3d2e; margin: 0; }
+    .chosen { margin: 0; }
+    .done { margin-top: 20px; }
+    @media (max-width: 640px) { .booking { padding: 18px 16px; } .booking-form .row2 { grid-template-columns: 1fr; } .days { gap: 5px; } .slot { font-size: .78rem; padding: 6px 0; } }
+  </style>
+</Base>

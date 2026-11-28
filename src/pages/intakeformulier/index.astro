@@ -1,0 +1,273 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site';
+---
+<Base title="Intakeformulier" description="Vertrouwelijk intakeformulier voor nieuwe cliënten van Cocoun." noindex>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Vertrouwelijk · enkel op uitnodiging</span>
+      <h1>Intakeformulier</h1>
+      <p class="lead">Fijn dat we samen aan de slag gaan. Met dit formulier leer ik je alvast wat beter kennen, zodat we in het eerste gesprek meteen tijd hebben voor wat echt belangrijk is.</p>
+      <p>Invullen duurt ongeveer 10 minuten. Vul in wat je wil delen: alleen de velden met een * zijn verplicht. Wat je liever mondeling vertelt, kan je gerust openlaten.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:96px">
+    <div class="wrap narrow">
+      <div class="card privacy" id="privacy">
+        <h3>Zo gaan we om met je gegevens</h3>
+        <ul>
+          <li><strong>Waarom:</strong> deze gegevens dienen enkel om je begeleiding goed voor te bereiden en op te volgen in je cliëntendossier. Ze worden nooit voor iets anders gebruikt.</li>
+          <li><strong>Wie ziet ze:</strong> alleen Anne-Lize Stassen. Als psychotherapeut is zij gebonden aan het beroepsgeheim. Er wordt niets gedeeld met derden, tenzij jij daar uitdrukkelijk toestemming voor geeft of de wet dit verplicht.</li>
+          <li><strong>Waar:</strong> je antwoorden worden versleuteld verstuurd en bewaard op beveiligde servers binnen de Europese Unie. Ze staan niet in een gewone mailbox.</li>
+          <li><strong>Hoe lang:</strong> zolang je begeleiding loopt en daarna zo lang als de wettelijke bewaartermijn voor een patiëntendossier voorschrijft. Daarna worden ze verwijderd.</li>
+          <li><strong>Jouw rechten:</strong> je mag je gegevens altijd inkijken, laten verbeteren of laten verwijderen, binnen de grenzen van de wet. Mail daarvoor naar <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+          <li><strong>Rijksregisternummer:</strong> dit vragen we enkel om je correct te identificeren in je cliëntendossier en op attesten voor je ziekenfonds of verzekering. Het is gevoelige informatie: het wordt apart beveiligd bewaard, alleen Anne-Lize kan het zien en het wordt nooit voor iets anders gebruikt. Heb je geen Belgisch rijksregisternummer, dan vink je dat gewoon aan.</li>
+          <li><strong>Gegevens van anderen:</strong> vul over familieleden alleen in wat nodig is om je situatie te begrijpen.</li>
+        </ul>
+        <p class="hint">Verwerkingsverantwoordelijke: {site.owner}, {site.name}, {site.street}, {site.city}, {site.vat}. Lees ook de <a href="/privacy/">privacyverklaring</a>. Heb je een klacht, dan kan je terecht bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).</p>
+      </div>
+
+      <form class="form intake" id="intake" novalidate>
+        <fieldset>
+          <legend>Voor wie is de begeleiding?</legend>
+          <div class="choice">
+            <label class="opt"><input type="radio" name="voor" value="volwassene" checked /> Een volwassene (18+)</label>
+            <label class="opt"><input type="radio" name="voor" value="jongere" /> Een kind of jongere</label>
+          </div>
+          <p class="hint" data-show="jongere" hidden>Vul je dit in als ouder? Vul dan hieronder de gegevens van je kind in. Jouw gegevens komen verderop.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Algemene gegevens</legend>
+          <div class="row">
+            <label>Voornaam *<input name="voornaam" required autocomplete="given-name" /></label>
+            <label>Familienaam *<input name="familienaam" required autocomplete="family-name" /></label>
+          </div>
+          <div class="row">
+            <label>Geboortedatum *<input name="geboortedatum" type="date" required /></label>
+            <label>Voorkeurstaal
+              <select name="taal"><option>Nederlands</option><option>Français</option><option>English</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Rijksregisternummer *
+              <input name="rijksregisternummer" id="rrn" required inputmode="numeric" autocomplete="off" placeholder="00.00.00-000.00" maxlength="15" />
+              <span class="hint" id="rrn-hint">Staat op de achterkant van je identiteitskaart (11 cijfers). Bij een kind: dat van het kind.</span>
+            </label>
+            <label class="opt" style="align-self:center"><input type="checkbox" id="geen-rrn" name="geen_rijksregisternummer" /> <span>Ik heb geen Belgisch rijksregisternummer</span></label>
+          </div>
+          <label>Straat en nummer<input name="straat" autocomplete="street-address" /></label>
+          <div class="row">
+            <label>Postcode<input name="postcode" autocomplete="postal-code" inputmode="numeric" /></label>
+            <label>Gemeente<input name="gemeente" autocomplete="address-level2" /></label>
+          </div>
+          <div class="row">
+            <label>Telefoon *<input name="telefoon" type="tel" required autocomplete="tel" /></label>
+            <label>E-mail *<input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <div class="row">
+            <label>Hoe ben je bij Cocoun terechtgekomen?
+              <select name="via"><option value="">Kies…</option><option>Huisarts</option><option>School of CLB</option><option>Europese School</option><option>Via iemand die ik ken</option><option>Website of internet</option><option>Andere</option></select>
+            </label>
+            <label>Doorverwezen door (optioneel)<input name="verwijzer" placeholder="Naam van huisarts, school of persoon" /></label>
+          </div>
+          <label>Huisarts (optioneel)<input name="huisarts" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Waarvoor kom je?</legend>
+          <label>Wat zijn je bezorgdheden of noden? *
+            <textarea name="bezorgdheden" rows="5" required></textarea>
+            <span class="hint">Een paar zinnen volstaan. We gaan er in het gesprek samen dieper op in.</span>
+          </label>
+          <label>Wat hoop je te bereiken met de begeleiding?<textarea name="doel" rows="3"></textarea></label>
+          <label>Ben je eerder of nu nog in begeleiding of behandeling (therapeut, psychiater, medicatie)?<textarea name="eerder" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset data-show="jongere" hidden>
+          <legend>School</legend>
+          <div class="row">
+            <label>School<input name="school" /></label>
+            <label>Studierichting<input name="richting" /></label>
+          </div>
+          <div class="row">
+            <label>Leerjaar<input name="leerjaar" /></label>
+            <label>Ooit een jaar overgedaan?
+              <select name="gedubbeld"><option value="">Kies…</option><option>Nee</option><option>Ja</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset data-show="jongere" hidden>
+          <legend>Ouders</legend>
+          <h4>Moeder</h4>
+          <div class="row">
+            <label>Naam<input name="moeder_naam" /></label>
+            <label>Telefoon of e-mail<input name="moeder_contact" /></label>
+          </div>
+          <div class="row">
+            <label>Beroep<input name="moeder_beroep" /></label>
+            <label>Studies<input name="moeder_studies" /></label>
+          </div>
+          <h4>Vader</h4>
+          <div class="row">
+            <label>Naam<input name="vader_naam" /></label>
+            <label>Telefoon of e-mail<input name="vader_contact" /></label>
+          </div>
+          <div class="row">
+            <label>Beroep<input name="vader_beroep" /></label>
+            <label>Studies<input name="vader_studies" /></label>
+          </div>
+          <label>Gezinssituatie
+            <select name="gezinssituatie"><option value="">Kies…</option><option>Ouders wonen samen</option><option>Ouders zijn gescheiden</option><option>Nieuw samengesteld gezin</option><option>Eenoudergezin</option><option>Andere</option></select>
+          </label>
+          <label>Adres van de andere ouder (bij gescheiden ouders)<input name="adres_andere_ouder" /></label>
+          <label>Hebben beide ouders gezag en zijn ze op de hoogte van de begeleiding?
+            <select name="gezag"><option value="">Kies…</option><option>Ja</option><option>Nee</option><option>Dat bespreek ik liever in het gesprek</option></select>
+            <span class="hint">Voor de begeleiding van een minderjarige is de toestemming van de ouders met gezag nodig.</span>
+          </label>
+        </fieldset>
+
+        <fieldset data-show="jongere" hidden>
+          <legend>Broers en zussen</legend>
+          <div class="siblings" id="broers">
+            <div class="row3"><label>Voornaam<input name="bz_naam[]" /></label><label>Leeftijd<input name="bz_leeftijd[]" inputmode="numeric" /></label><label>Woont thuis?<select name="bz_thuis[]"><option value="">Kies…</option><option>Ja</option><option>Nee</option></select></label></div>
+          </div>
+          <button class="btn btn-ghost small" type="button" data-add="broers">+ Nog een broer of zus</button>
+        </fieldset>
+
+        <fieldset data-show="volwassene">
+          <legend>Gezin en relaties</legend>
+          <label>Burgerlijke staat
+            <select name="burgerlijke_staat"><option value="">Kies…</option><option>Alleenstaand</option><option>In een relatie</option><option>Samenwonend</option><option>Gehuwd</option><option>Gescheiden</option><option>Weduwe of weduwnaar</option></select>
+          </label>
+          <h4>Kinderen</h4>
+          <div class="siblings" id="kinderen">
+            <div class="row3"><label>Voornaam<input name="kind_naam[]" /></label><label>Leeftijd<input name="kind_leeftijd[]" inputmode="numeric" /></label><label>Woont thuis?<select name="kind_thuis[]"><option value="">Kies…</option><option>Ja</option><option>Nee</option><option>Co-ouderschap</option></select></label></div>
+          </div>
+          <button class="btn btn-ghost small" type="button" data-add="kinderen">+ Nog een kind</button>
+          <h4>Ouders</h4>
+          <div class="row">
+            <label>Moeder nog in leven?<select name="moeder_leeft"><option value="">Kies…</option><option>Ja</option><option>Nee</option></select></label>
+            <label>Vader nog in leven?<select name="vader_leeft"><option value="">Kies…</option><option>Ja</option><option>Nee</option></select></label>
+          </div>
+          <label>Hoe zou je de band met je ouders omschrijven?<textarea name="band_ouders" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset data-show="volwassene">
+          <legend>Werk</legend>
+          <div class="row">
+            <label>Beroep<input name="beroep" /></label>
+            <label>Situatie
+              <select name="werksituatie"><option value="">Kies…</option><option>Werkend</option><option>Zelfstandig</option><option>Student</option><option>Werkzoekend</option><option>Ziekteverlof of arbeidsongeschikt</option><option>Gepensioneerd</option><option>Andere</option></select>
+            </label>
+          </div>
+          <label>Hoe loopt het op het werk? (optioneel)<textarea name="werk" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Praktisch</legend>
+          <label>Hoe wil je de gesprekken voeren?
+            <select name="vorm"><option>In de praktijk in Tongeren</option><option>Online via Microsoft Teams</option><option>Afwisselend</option></select>
+          </label>
+          <label>Wil je nog iets kwijt?<textarea name="opmerkingen" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset class="consent">
+          <label class="opt"><input type="checkbox" name="akkoord_privacy" required /> <span>Ik heb gelezen <a href="#privacy">hoe Cocoun met mijn gegevens omgaat</a> en geef toestemming om deze gegevens te bewaren in mijn cliëntendossier. *</span></label>
+          <label class="opt"><input type="checkbox" name="akkoord_juist" required /> <span>Ik heb dit formulier naar waarheid ingevuld. Vul ik in voor een minderjarige, dan doe ik dat als ouder of voogd. *</span></label>
+        </fieldset>
+
+        <p hidden id="rrn-bad">Dit rijksregisternummer klopt niet. Kijk de 11 cijfers nog even na.</p>
+          <p class="form-error" id="err" role="alert" hidden>Vul de velden met een * in en vink beide vakjes aan.</p>
+        <button class="btn btn-primary" type="submit">Verstuur veilig</button>
+        <p class="hint" style="margin:0">Voorbeeldversie: in dit voorstel wordt er nog niets verstuurd of bewaard.</p>
+      </form>
+
+      <div class="card done" id="done" hidden>
+        <h3>Bedankt, je formulier is goed ontvangen</h3>
+        <p>Anne-Lize leest het voor jullie eerste gesprek. Je krijgt een bevestiging per e-mail. Heb je nog een vraag? Bel <a href={site.phoneHref}>{site.phone}</a>.</p>
+        <p class="hint">Voorbeeldversie: er is niets verstuurd of bewaard.</p>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    [hidden] { display: none !important; }
+    .form [aria-invalid="true"] { border-color: #9b3d2e; }
+  </style>
+  <style>
+    .privacy { margin-bottom: 32px; background: var(--sage-soft); border-color: transparent; }
+    .privacy ul { margin: 6px 0 4px; padding-left: 1.1em; display: grid; gap: 8px; }
+    .privacy li { color: var(--ink); font-size: 0.98rem; }
+    .intake fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 24px; margin: 0; display: grid; gap: 14px; background: var(--card); }
+    .intake legend { font-family: var(--serif); font-size: 1.3rem; padding: 0 8px; margin-left: -8px; }
+    .intake h4 { margin: 6px 0 -4px; font-size: 1rem; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; font-family: var(--sans); }
+    .intake .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .intake .row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+    .intake .siblings { display: grid; gap: 10px; }
+    .intake .choice { display: flex; flex-wrap: wrap; gap: 10px; }
+    .intake .opt { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+    .intake .choice .opt { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; background: #fff; cursor: pointer; }
+    .intake .opt input { width: auto; margin-top: 3px; accent-color: var(--sage); }
+    .intake .consent { background: transparent; }
+    .btn.small { padding: 8px 14px; font-size: .9rem; justify-self: start; }
+    .form-error { color: #9b3d2e; margin: 0; }
+    .done { margin-top: 24px; }
+    @media (max-width: 640px) { .intake .row, .intake .row3 { grid-template-columns: 1fr; } .intake fieldset { padding: 18px 16px; } }
+  </style>
+  <script>
+    const form = document.getElementById('intake') as HTMLFormElement;
+    const sync = () => {
+      const v = (form.querySelector('input[name="voor"]:checked') as HTMLInputElement).value;
+      document.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => { el.hidden = el.dataset.show !== v; });
+    };
+    form.querySelectorAll('input[name="voor"]').forEach((r) => r.addEventListener('change', sync));
+    sync();
+    document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => b.addEventListener('click', () => {
+      const box = document.getElementById(b.dataset.add!)!;
+      const row = box.firstElementChild!.cloneNode(true) as HTMLElement;
+      row.querySelectorAll('input').forEach((i) => (i.value = ''));
+      row.querySelectorAll('select').forEach((s) => (s.selectedIndex = 0));
+      box.appendChild(row);
+    }));
+    // Rijksregisternummer (INSZ): 11 cijfers, controlegetal = 97 - (eerste 9 cijfers mod 97); voor geboortes vanaf 2000 met een 2 ervoor.
+    const rrn = document.getElementById('rrn') as HTMLInputElement;
+    const geenRrn = document.getElementById('geen-rrn') as HTMLInputElement;
+    const rrnHint = document.getElementById('rrn-hint')!;
+    const rrnHintText = rrnHint.textContent;
+    const rrnValid = (v: string) => {
+      const d = v.replace(/\D/g, '');
+      if (d.length !== 11) return false;
+      const base = d.slice(0, 9), check = +d.slice(9);
+      return 97 - (Number(base) % 97) === check || 97 - (Number('2' + base) % 97) === check;
+    };
+    rrn.addEventListener('input', () => {
+      const d = rrn.value.replace(/\D/g, '').slice(0, 11);
+      const parts = [d.slice(0, 2), d.slice(2, 4), d.slice(4, 6)].filter(Boolean).join('.');
+      rrn.value = parts + (d.length > 6 ? '-' + d.slice(6, 9) : '') + (d.length > 9 ? '.' + d.slice(9) : '');
+      if (d.length === 11) {
+        const ok = rrnValid(d);
+        rrn.setAttribute('aria-invalid', String(!ok));
+        rrnHint.textContent = ok ? rrnHintText : document.getElementById('rrn-bad')!.textContent;
+      } else { rrn.removeAttribute('aria-invalid'); rrnHint.textContent = rrnHintText; }
+    });
+    geenRrn.addEventListener('change', () => {
+      rrn.disabled = geenRrn.checked; rrn.required = !geenRrn.checked;
+      if (geenRrn.checked) { rrn.value = ''; rrn.removeAttribute('aria-invalid'); rrnHint.textContent = rrnHintText; }
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll<HTMLInputElement>('[required]')].filter((el) => !el.closest('[hidden]') && (el.type === 'checkbox' ? !el.checked : !el.value.trim()));
+      if (!geenRrn.checked && rrn.value.trim() && !rrnValid(rrn.value) && !bad.includes(rrn)) bad.unshift(rrn);
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      bad.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      document.getElementById('err')!.hidden = bad.length === 0;
+      if (bad.length) { bad[0].focus(); return; }
+      form.hidden = true;
+      document.getElementById('done')!.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</Base>

@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Overview from '../../components/Overview.astro';
+const items = (await getCollection('themas')).sort((a, b) => a.data.order - b.data.order);
+---
+<Overview title="Waarmee kan je bij mij terecht?" eyebrow="Therapie in Tongeren"
+  description="Overzicht van thema's: stress, burn-out, trauma, relaties, jongeren en neurodiversiteit. Psychotherapie in Tongeren."
+  lead="Jongeren, volwassenen, koppels en families zijn welkom wanneer ze ergens vastlopen of het even moeilijk hebben. Kies het thema dat het dichtst bij jouw vraag ligt."
+  items={items} base="/therapie/" />

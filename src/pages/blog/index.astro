@@ -1,0 +1,17 @@
+---
+import Img from '../../components/Img.astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Blog" description="Artikels en verhalen over stress, faalangst, trauma, opvoeding en therapie, van psychotherapeut Anne-Lize Stassen.">
+  <section class="page-head"><div class="wrap"><span class="eyebrow">Blog</span><h1>Verhalen en inzichten</h1><p class="lead narrow">Over wat therapie kan betekenen, ervaringen van cliënten en ouders, en thema's uit de praktijk.</p></div></section>
+  <section style="padding-bottom:96px"><div class="wrap grid">
+    {posts.map((p) => (
+      <a class="card" href={`/blog/${p.id}/`} style="padding:0;overflow:hidden">
+        {p.data.image && <Img src={p.data.image} alt="" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%;background:var(--paper-2)" />}
+        <div style="padding:22px;display:grid;gap:8px"><h3>{p.data.title}</h3><p>{p.data.description}</p><span class="more">Lees verder →</span></div>
+      </a>
+    ))}
+  </div></section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import DetailPage from '../../components/DetailPage.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('spreken')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, siblings: all } }));
+}
+const { entry, siblings } = Astro.props;
+---
+<DetailPage entry={entry} siblings={siblings} base="/lezingen-en-workshops/" section="Lezingen & workshops" cta="Vraag een lezing of workshop aan" />

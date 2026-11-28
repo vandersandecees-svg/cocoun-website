@@ -1,0 +1,13 @@
+---
+// Haalt foto's bij het bouwen op en zet ze om naar kleine, snelle WebP-bestanden.
+// Lukt dat niet (bv. offline), dan valt het terug op de originele foto.
+import { getImage } from 'astro:assets';
+interface Props { src: string; alt?: string; width?: number; class?: string; style?: string; loading?: 'lazy' | 'eager'; }
+const { src, alt = '', width = 1200, loading = 'lazy', ...rest } = Astro.props;
+let out = { src, attrs: {} as Record<string, any> };
+try {
+  const img = await getImage({ src, inferSize: true, width, format: 'webp' });
+  out = { src: img.src, attrs: img.attributes };
+} catch {}
+---
+<img src={out.src} alt={alt} loading={loading} decoding="async" {...out.attrs} {...rest} />

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Overview from '../../components/Overview.astro';
+const items = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.data.order);
+---
+<Overview title="Aanbod therapie en coaching" eyebrow="Hoe ik werk"
+  description="Individuele therapie, EMDR, relatietherapie en familietherapie (ABFT) bij Cocoun in Tongeren."
+  lead="Ik begeleid kinderen, jongeren, volwassenen, koppels en families om sterker te staan in hun relaties en omgeving. Er is geen vaste methode voor iedereen: na een eerste gesprek kiezen we samen de aanpak die bij jou of jullie past."
+  items={items} base="/aanbod/">
+  <div class="split" style="margin-top:64px">
+    <div>
+      <h2>Praktisch</h2>
+      <p>Een sessie duurt 55 minuten. Na het intakegesprek bekijken we samen hoe we de begeleiding het best aanpakken en hoe lang die ongeveer duurt.</p>
+      <p>Je kan je afspraak kosteloos annuleren tot 24 uur op voorhand. Bij een latere of niet-verantwoorde annulering, of als je niet komt opdagen, wordt een derde van de prijs van een consult aangerekend.</p>
+    </div>
+    <div class="card"><h3>Terugbetaling</h3><p>Veel ziekenfondsen (mutualiteiten) betalen een deel van psychotherapie terug, vaak voor een beperkt aantal sessies per jaar. Je krijgt na elke sessie een attest. Vraag bij je ziekenfonds na wat je terugkrijgt; ook sommige hospitalisatieverzekeringen komen tussen.</p></div>
+  </div>
+
+  <section id="tarieven" style="margin-top:72px">
+    <h2>Tarieven</h2>
+    <p class="lead narrow">Goede begeleiding mag niet afhangen van wat je kan betalen. Daarom werk ik met een glijdende schaal: je kiest zelf het tarief dat bij jouw situatie past. Je hoeft dat niet te verantwoorden.</p>
+    <div class="grid tarieven" style="margin-top:28px">
+      <div class="card"><h3>Verlaagd tarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Voor wie het financieel krap heeft, zoals studenten, mensen met een uitkering of wie alleen een gezin draagt.</p></div>
+      <div class="card"><h3>Standaardtarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Het gewone tarief voor een sessie van 55 minuten.</p></div>
+      <div class="card"><h3>Solidair tarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Altijd vrijblijvend. Wie wat meer kan bijdragen, maakt het mogelijk dat ook mensen met weinig middelen hier terechtkunnen.</p></div>
+    </div>
+    <div class="card" style="margin-top:24px;background:var(--sage-soft);border-color:transparent">
+      <h3>Waarom een solidair tarief?</h3>
+      <p>Ik zie mijn werk ook als een sociale rol. Ik zet me graag in voor mensen die het moeilijker hebben in onze samenleving, en voor mij is dat een stuk van mijn roeping. Met het solidaire tarief steun je die inzet. Het is altijd een vrije keuze: je krijgt bij elk tarief precies dezelfde begeleiding.</p>
+    </div>
+    <p class="hint" style="margin-top:16px">De bedragen vult Anne-Lize nog in.</p>
+  </section>
+  <style>
+    .tarieven .prijs { font-family: var(--serif); font-size: 1.8rem; margin: 4px 0 8px; color: var(--ink); }
+    .tarieven .prijs small { font-family: var(--sans); font-size: .9rem; color: var(--muted, #777); }
+  </style>
+</Overview>

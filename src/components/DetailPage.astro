@@ -1,0 +1,35 @@
+---
+import Img from './Img.astro';
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { site } from '../site';
+
+interface Props { entry: any; siblings: any[]; base: string; section: string; cta?: string; }
+const { entry, siblings, base, section, cta = 'Maak een afspraak' } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.description} image={d.image}>
+  <section class="page-head">
+    <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2 + 20px))">
+      <div class="crumbs"><a href="/">Home</a> / <a href={base}>{section}</a></div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.intro}</p>
+    </div>
+  </section>
+  <div class="wrap page-body">
+    <article class="prose">
+      {d.image && <Img class="page-img" src={d.image} alt="" loading="lazy" />}
+      <Content />
+    </article>
+    <aside class="aside">
+      <h3>Wil je kennismaken?</h3>
+      <p>Neem gerust contact op. Ik antwoord binnen de 2 werkdagen.</p>
+      <a class="btn btn-primary" href="/contact/">{cta}</a>
+      <a class="btn btn-ghost" href={site.phoneHref}>Bel {site.phone}</a>
+      <ul>
+        {siblings.map((s) => <li><a href={`${base}${s.id}/`} aria-current={s.id === entry.id ? 'page' : undefined}>{s.data.menu}</a></li>)}
+      </ul>
+    </aside>
+  </div>
+</Base>

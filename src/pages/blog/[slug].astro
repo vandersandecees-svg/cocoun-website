@@ -1,0 +1,19 @@
+---
+import Img from '../../components/Img.astro';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+  <article class="wrap narrow" style="padding:56px 20px 96px">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></div>
+    <h1>{entry.data.title}</h1>
+    {entry.data.image && <Img class="page-img" src={entry.data.image} alt="" />}
+    <div class="prose"><Content /></div>
+    <div class="card" style="margin-top:48px"><h3>Wil je hier eens over praten?</h3><p>Neem gerust contact op voor een eerste gesprek in Tongeren.</p><div class="btns"><a class="btn btn-primary" href="/contact/">Maak een afspraak</a></div></div>
+  </article>
+</Base>

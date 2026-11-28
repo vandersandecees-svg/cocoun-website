@@ -1,0 +1,111 @@
+---
+import Img from '../components/Img.astro';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { talkQuotes } from '../components/Quotes.astro';
+const themas = (await getCollection('themas')).sort((a, b) => a.data.order - b.data.order);
+const aanbod = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.data.order);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Cocoun',
+  description: 'Psychotherapie en coaching in Tongeren. 1-op-1 begeleiding voor jongeren, volwassenen, koppels en families.',
+  url: 'https://cocoun.be/', image: 'https://cocoun.be/images/anne-lize.webp', telephone: '+32473778793', email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Herenweg 32', addressLocality: 'Tongeren', postalCode: '3700', addressCountry: 'BE' },
+  geo: { '@type': 'GeoCoordinates', latitude: 50.776095, longitude: 5.447944 },
+  areaServed: ['Tongeren', 'Limburg', 'Maastricht'],
+  founder: { '@type': 'Person', name: 'Anne-Lize Stassen', jobTitle: 'Psychotherapeut' },
+  sameAs: Object.values(site.social),
+};
+---
+<Base title="Psychotherapie & coaching in Tongeren | Cocoun" description="Psychotherapeut in Tongeren voor jongeren en volwassenen. 1-op-1 begeleiding bij stress, burn-out, angst, trauma en relaties. Ook voor cliënten uit Limburg en Maastricht." jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Psychotherapie & coaching in Tongeren</span>
+        <h1>Samen naar oplossingen zoeken en sterker worden</h1>
+        <p class="lead">Voel je je gespannen, uitgeput of somber? Pieker je veel, of ben je jezelf wat kwijt? Ik begeleid jongeren (12–25), volwassenen, koppels en families die ergens vastlopen.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/contact/">Maak een afspraak</a>
+          <a class="btn btn-ghost" href="/therapie/">Waarmee kan je terecht?</a>
+        </div>
+        <div class="hero-meta"><span>1-op-1 gesprekken</span><span>Antwoord binnen 2 werkdagen</span><span>Ook voor Limburg & Maastricht</span></div>
+      </div>
+      <div class="hero-photo"><Img src={"/images/anne-lize.webp"} alt="Anne-Lize Stassen, psychotherapeut in Tongeren" loading="eager" width={800} /></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Waarmee kan je bij mij terecht</span>
+      <h2>Thema's waar ik mee help</h2>
+      <div class="grid" style="margin-top:28px">
+        {themas.map((t) => <a class="card" href={`/therapie/${t.id}/`}><h3>{t.data.menu}</h3><p>{t.data.description.split('. ')[0]}.</p><span class="more">Lees meer →</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <Img src={"/images/anne-lize-portret.webp"} alt="Portret van Anne-Lize Stassen" loading="lazy" />
+      <div>
+        <span class="eyebrow">10 jaar Cocoun</span>
+        <h2>Ik ben Anne-Lize Stassen</h2>
+        <p>Ik vind het belangrijk dat je je tijdens de gesprekken gehoord en op je gemak voelt. Daarom neem ik de tijd voor jouw verhaal en bekijken we samen wat voor jou werkt.</p>
+        <p>Op 1 april 2016 startte ik Cocoun, na jaren als pedagogisch adviseur binnen de Europese Scholen. Ik begeleid in het Nederlands, Frans en Engels. Ik werk vanuit een achtergrond in psychologie, cognitieve gedragstherapie, EMDR en familietherapie (ABFT).</p>
+        <div class="btns"><a class="btn btn-ghost" href="/over-mij/">Meer over mij</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Aanbod</span>
+      <h2>Hoe we kunnen samenwerken</h2>
+      <div class="grid" style="margin-top:28px">
+        {aanbod.map((t) => <a class="card" href={`/aanbod/${t.id}/`}><h3>{t.data.menu}</h3><p>{t.data.intro}</p><span class="more">Lees meer →</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section deep">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Lezingen & workshops</span>
+        <h2>Voor scholen, zorgprofessionals en organisaties</h2>
+        <p class="lead">Lezingen en workshops over zelfbeeld, veerkracht, rouw, ADHD en hoogbegaafdheid. Eerder te gast bij LinkedIn, de Belgische Federatie voor Reumatologie en de Belgische Federatie voor Tandartsen.</p>
+        <div class="btns"><a class="btn btn-primary" href="/lezingen-en-workshops/" style="background:#d9bd8a;color:#2b2622">Bekijk lezingen & workshops</a></div>
+      </div>
+      <figure class="quote"><p>“{talkQuotes[0].text}”</p><cite>{talkQuotes[0].who}</cite></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Ervaringen</span>
+      <h2>Wat Cocoun kon betekenen voor anderen</h2>
+      <p class="lead narrow">Ervaringen worden anoniem gedeeld, uit respect voor de privacy van cliënten.</p>
+      <div class="quotes" style="margin-top:28px">
+        <figure class="quote"><p>“Ik dacht dat het voor mij onnodig was en toch heeft het mij geholpen. Nu weet ik dat het geen kwaad kan om over je gevoelens te spreken. Het voelt er veilig en bleek behulpzaam en oplossingsgericht.”</p><cite>17-jarig meisje</cite></figure>
+        <figure class="quote"><p>“Bij Cocoun vond ik een veilige plek om over mijn ervaringen te vertellen. Anne-Lize is direct en lief; dankzij haar is de relatie met mijn dochter inmiddels aan de beterende hand.”</p><cite>50-jarige vrouw</cite></figure>
+        <figure class="quote"><p>“Warm, resultaatgericht, betrokken.”</p><cite>Mama van een 12-jarige dochter</cite></figure>
+      </div>
+      <div class="btns"><a class="btn btn-ghost" href="/ervaringen/">Lees meer ervaringen</a></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Podcast</span>
+        <h2>Tussen keuzes en koffie</h2>
+        <p>Samen met Sofie Valkeners, recruiter en loopbaancoach, ga ik in gesprek over studiekeuzes: over twijfel, druk en hoe je stap voor stap meer richting vindt. Voor jongeren en hun ouders.</p>
+        <div class="btns"><a class="btn btn-ghost" href={site.podcast} rel="noopener" target="_blank" style="display:inline-flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path d="M6.5 9.4c3.7-1.1 8-.8 11.2 1.1M7 12.4c3.1-.9 6.5-.6 9.2.9M7.6 15.2c2.5-.7 5-.5 7.1.7" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>Beluister op Spotify</a></div>
+      </div>
+      <div class="card">
+        <h3>Klaar voor een eerste gesprek?</h3>
+        <p>Afspraken vinden plaats in mijn praktijk in Tongeren. Ook cliënten uit Nederlands Limburg, zoals Maastricht, zijn welkom.</p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/">Maak een afspraak</a><a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

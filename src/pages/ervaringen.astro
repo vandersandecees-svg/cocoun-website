@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+const items = [
+  { who: 'Mama van een 12-jarige dochter', text: 'Anne-Lize is een warme en toegankelijke persoon die ruimte laat om zichzelf te zijn. Ze oordeelt niet, luistert en geeft advies, steeds rekening houdend met wat je zelf wenst en haalbaar ziet. Mijn dochter, die anders eerder gesloten is, kon zich zo vrij snel openen.', words: 'Warm, resultaatgericht, betrokken.' },
+  { who: 'Mama van een 12-jarige zoon', text: 'De persoonlijke aanpak en het medeleven van Anne-Lize was ongelooflijk. Mijn zoon keek telkens uit naar hun afspraak. Hij heeft dankzij de juiste begeleiding de echtscheiding kunnen plaatsen.', words: 'Hartverwarmend, huiselijke sfeer, perfecte begeleiding.' },
+  { who: 'Mama van een 14-jarige zoon', text: 'Cocoun maakt voor mij het verschil door de one-on-one aanpak. Anne-Lize heeft mijn zoon het vertrouwen gegeven om in zichzelf te geloven. Zij neemt hem au sérieux en dat is heel belangrijk op die leeftijd.' },
+  { who: '17-jarig meisje', text: 'Ikzelf was geen vragende partij. Zelf dacht ik dat het voor mij onnodig was en toch heeft het mij geholpen. Nu weet ik dat het geen kwaad kan om over je gevoelens te spreken. Het voelt er veilig en bleek behulpzaam en oplossingsgericht.' },
+  { who: '50-jarige vrouw', text: 'Bij Cocoun vond ik een veilige plek om over mijn ervaringen te vertellen en kreeg ik de hulp die ik nodig had om mijn leven weer op de rails te krijgen. Anne-Lize is direct en lief.' },
+  { who: 'Dr. Jan Lenaerts, reumatoloog', text: 'Als arts en reumatoloog meen ik dat psychotherapie zeker nuttig kan zijn bij mensen met chronische pijnsyndromen zoals fibromyalgie. Ik verwijs graag mijn patiënten naar haar.' },
+];
+---
+<Base title="Ervaringen van cliënten" description="Anonieme ervaringen van cliënten, ouders en verwijzers met de begeleiding bij Cocoun in Tongeren.">
+  <section class="page-head"><div class="wrap"><span class="eyebrow">Ervaringen</span><h1>Wat Cocoun kon betekenen voor anderen</h1><p class="lead narrow">Ervaringen worden anoniem gedeeld, omdat de privacy van cliënten voorop staat.</p></div></section>
+  <section style="padding-bottom:96px"><div class="wrap quotes">
+    {items.map((q) => <figure class="quote"><p>“{q.text}”</p>{q.words && <p style="font-size:1rem;color:var(--gold)">{q.words}</p>}<cite>{q.who}</cite></figure>)}
+  </div><div class="wrap"><p style="margin-top:32px;color:var(--muted)">Lees ook de <a href="/blog/brief-van-een-ouder/">brief van een ouder</a>.</p></div></section>
+</Base>

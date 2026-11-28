@@ -1,0 +1,32 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/psychotherapeut-tongeren.html", "destination": "/", "permanent": true },
+    { "source": "/over-anne-lize.html", "destination": "/over-mij/", "permanent": true },
+    { "source": "/over-cocoun", "destination": "/over-mij/", "permanent": true },
+    { "source": "/partners", "destination": "/over-mij/", "permanent": true },
+    { "source": "/faq", "destination": "/over-mij/", "permanent": true },
+    { "source": "/testimonials", "destination": "/ervaringen/", "permanent": true },
+    { "source": "/voor-wat", "destination": "/therapie/", "permanent": true },
+    { "source": "/welke-therapie", "destination": "/aanbod/", "permanent": true },
+    { "source": "/stress-en-angst.html", "destination": "/therapie/stress-en-angst/", "permanent": true },
+    { "source": "/emoties-en-zelfbeeld.html", "destination": "/therapie/emoties-en-zelfbeeld/", "permanent": true },
+    { "source": "/relaties-en-communicaties.html", "destination": "/therapie/relaties-en-communicatie/", "permanent": true },
+    { "source": "/therapie-en-begeleiding-voor-jongeren.html", "destination": "/therapie/jongeren/", "permanent": true },
+    { "source": "/trauma-en-verlies.html", "destination": "/therapie/trauma-en-verlies/", "permanent": true },
+    { "source": "/neurodiversiteit.html", "destination": "/therapie/neurodiversiteit/", "permanent": true },
+    { "source": "/therapie-bij-burn-out-en-depressie.html", "destination": "/therapie/burn-out-en-depressie/", "permanent": true },
+    { "source": "/individuele-therapie-coaching.html", "destination": "/aanbod/individuele-therapie/", "permanent": true },
+    { "source": "/emdr-therapie.html", "destination": "/aanbod/emdr-therapie/", "permanent": true },
+    { "source": "/relatie-therapie.html", "destination": "/aanbod/relatietherapie/", "permanent": true },
+    { "source": "/abft-familietherapie.html", "destination": "/aanbod/familietherapie-abft/", "permanent": true },
+    { "source": "/lezingen.html", "destination": "/lezingen-en-workshops/lezingen/", "permanent": true },
+    { "source": "/onder-het-oppervlak.html", "destination": "/lezingen-en-workshops/onder-het-oppervlak/", "permanent": true },
+    { "source": "/teambuilding-en-workshops.html", "destination": "/lezingen-en-workshops/trainingen-en-workshops/", "permanent": true },
+    { "source": "/soms-helpt-het-gewoon-als-iemand-meekijkt.html", "destination": "/blog/soms-helpt-het-gewoon-als-iemand-meekijkt/", "permanent": true },
+    { "source": "/brief-van-een-ouder.html", "destination": "/blog/brief-van-een-ouder/", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact/", "permanent": true },
+    { "source": "/privacybleid.html", "destination": "/privacy/", "permanent": true },
+    { "source": "/privacy-policy.pdf", "destination": "/privacy/", "permanent": true }
+  ]
+}

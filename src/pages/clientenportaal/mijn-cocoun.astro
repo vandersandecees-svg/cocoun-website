@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/portal.css';
+---
+<Base title="Mijn Cocoun" description="Cliëntenportaal (demo).">
+  <section class="portal">
+    <div class="wrap">
+      <p class="demo-note">Demo met verzonnen gegevens. Wat je hier doet, blijft enkel in deze browser en verdwijnt als je uitlogt.</p>
+      <div class="portal-top">
+        <div><span class="eyebrow">Mijn Cocoun</span><h1>Dag Sam</h1></div>
+        <button class="btn btn-ghost" id="logout" type="button">Uitloggen</button>
+      </div>
+      <div class="portal-grid">
+        <div class="panel chat">
+          <h2>Berichten</h2>
+          <p class="sub">Met Anne-Lize · antwoord binnen 2 werkdagen</p>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <form id="send"><input id="txt" placeholder="Schrijf een bericht…" autocomplete="off" aria-label="Bericht" /><button class="btn btn-primary" type="submit">Stuur</button></form>
+        </div>
+        <div style="display:grid;gap:24px">
+          <div class="panel">
+            <h2>Mijn afspraken</h2>
+            <p class="sub">Praktijk Herenweg 32, Tongeren · 55 minuten</p>
+            <ul class="appts" id="appts"></ul>
+          </div>
+          <div class="panel">
+            <h2>Afspraak aanvragen</h2>
+            <p class="sub">Kies een dag in het groen en daarna een uur.</p>
+            <div class="cal-head"><button type="button" id="prev" aria-label="Vorige maand">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Volgende maand">›</button></div>
+            <div class="cal" id="cal"></div>
+            <div class="slots" id="slots"></div>
+            <button class="btn btn-primary" id="book" type="button" disabled>Vraag afspraak aan</button>
+            <p class="legend" style="margin-top:10px">Annuleren of verzetten kan kosteloos tot 24 uur vooraf.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    let ok = false; try { ok = sessionStorage.getItem('cocoun-demo') === '1'; } catch {}
+    if (!ok) location.replace('/clientenportaal/');
+    const $ = (id: string) => document.getElementById(id)!;
+    const fmtD = (d: Date) => d.toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long' });
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const addDays = (n: number) => { const d = new Date(today); d.setDate(d.getDate() + n); return d; };
+    const nextWeekday = (from: number, wd: number) => { const d = addDays(from); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); return d; };
+
+    // Berichten
+    type Msg = { me: boolean; t: string; at: string };
+    const msgs: Msg[] = [
+      { me: false, t: 'Dag Sam, fijn dat je er was vorige week. Zoals afgesproken: probeer deze week elke avond drie dingen op te schrijven die goed gingen.', at: fmtD(addDays(-6)) + ', 18:12' },
+      { me: true, t: 'Dank je! Het lukt al een paar dagen. Mag ik de oefening volgende keer meebrengen?', at: fmtD(addDays(-5)) + ', 20:40' },
+      { me: false, t: 'Zeker, neem ze gerust mee. Tot dan!', at: fmtD(addDays(-4)) + ', 09:05' },
+    ];
+    const renderMsgs = () => {
+      $('msgs').innerHTML = '';
+      for (const m of msgs) {
+        const el = document.createElement('div'); el.className = 'msg ' + (m.me ? 'me' : 'them');
+        el.textContent = m.t; const s = document.createElement('small'); s.textContent = (m.me ? 'Jij' : 'Anne-Lize') + ' · ' + m.at; el.append(s);
+        $('msgs').append(el);
+      }
+      $('msgs').scrollTop = $('msgs').scrollHeight;
+    };
+    ($('send') as HTMLFormElement).addEventListener('submit', (e) => {
+      e.preventDefault(); const i = $('txt') as HTMLInputElement; const t = i.value.trim(); if (!t) return;
+      msgs.push({ me: true, t, at: 'Nu' }); i.value = ''; renderMsgs();
+      setTimeout(() => { msgs.push({ me: false, t: '(Automatisch bericht in deze demo) Bedankt voor je bericht. Anne-Lize antwoordt binnen 2 werkdagen.', at: 'Nu' }); renderMsgs(); }, 900);
+    });
+
+    // Afspraken
+    type Appt = { d: Date; time: string; status: 'Bevestigd' | 'Aangevraagd' | 'Geweest' };
+    const appts: Appt[] = [
+      { d: nextWeekday(-12, 2), time: '17:00', status: 'Geweest' },
+      { d: nextWeekday(3, 2), time: '17:00', status: 'Bevestigd' },
+    ];
+    const renderAppts = () => {
+      $('appts').innerHTML = '';
+      for (const a of [...appts].sort((x, y) => +y.d - +x.d)) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${fmtD(a.d)} · ${a.time}</span>`;
+        const tag = document.createElement('span'); tag.className = 'tag' + (a.status === 'Aangevraagd' ? ' req' : ''); tag.textContent = a.status;
+        if (a.status === 'Geweest') tag.style.cssText = 'background:#eee;color:#777';
+        li.append(tag); $('appts').append(li);
+      }
+    };
+
+    // Planner: vrije momenten op ma, di, do (demo)
+    const SLOTS: Record<number, string[]> = { 1: ['09:00', '10:00', '14:00'], 2: ['16:00', '17:00', '18:00'], 4: ['09:00', '11:00', '15:00', '17:00'] };
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selDay: Date | null = null; let selTime: string | null = null;
+    const isFree = (d: Date) => d > addDays(1) && d < addDays(60) && !!SLOTS[d.getDay()] && !appts.some((a) => +a.d === +d);
+    const renderCal = () => {
+      $('month').textContent = view.toLocaleDateString('nl-BE', { month: 'long', year: 'numeric' });
+      const cal = $('cal'); cal.innerHTML = '';
+      for (const w of ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo']) { const s = document.createElement('div'); s.className = 'dow'; s.textContent = w; cal.append(s); }
+      const offset = (view.getDay() + 6) % 7; for (let i = 0; i < offset; i++) cal.append(document.createElement('span'));
+      const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let n = 1; n <= days; n++) {
+        const d = new Date(view.getFullYear(), view.getMonth(), n); const b = document.createElement('button'); b.type = 'button'; b.textContent = String(n);
+        if (isFree(d)) { b.className = 'free' + (selDay && +selDay === +d ? ' sel' : ''); b.setAttribute('aria-label', fmtD(d)); b.onclick = () => { selDay = d; selTime = null; renderCal(); renderSlots(); }; }
+        else b.disabled = true;
+        cal.append(b);
+      }
+    };
+    const renderSlots = () => {
+      const s = $('slots'); s.innerHTML = '';
+      if (!selDay) { s.innerHTML = '<span class="legend">Nog geen dag gekozen.</span>'; }
+      else for (const t of SLOTS[selDay.getDay()]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (t === selTime) b.className = 'sel'; b.onclick = () => { selTime = t; renderSlots(); }; s.append(b); }
+      ($('book') as HTMLButtonElement).disabled = !(selDay && selTime);
+    };
+    $('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); };
+    $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); };
+    $('book').onclick = () => {
+      if (!selDay || !selTime) return;
+      appts.push({ d: selDay, time: selTime, status: 'Aangevraagd' });
+      msgs.push({ me: true, t: `Ik vraag een afspraak aan op ${fmtD(selDay)} om ${selTime}.`, at: 'Nu' });
+      selDay = null; selTime = null; renderAppts(); renderCal(); renderSlots(); renderMsgs();
+    };
+    $('logout').onclick = () => { try { sessionStorage.removeItem('cocoun-demo'); } catch {} location.href = '/clientenportaal/'; };
+    renderMsgs(); renderAppts(); renderCal(); renderSlots();
+  </script>
+</Base>

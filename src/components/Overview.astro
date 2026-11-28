@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; description: string; eyebrow: string; lead: string; items: any[]; base: string; }
+const { title, description, eyebrow, lead, items, base } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title}</h1>
+      <p class="lead narrow">{lead}</p>
+    </div>
+  </section>
+  <section style="padding-bottom:96px">
+    <div class="wrap">
+      <div class="grid">
+        {items.map((s, i) => (
+          <a class="card" href={`${base}${s.id}/`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.data.menu}</h3>
+            <p>{s.data.description}</p>
+            <span class="more">Lees meer →</span>
+          </a>
+        ))}
+      </div>
+      <slot />
+    </div>
+  </section>
+</Base>

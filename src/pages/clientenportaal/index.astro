@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/portal.css';
+---
+<Base title="Cliëntenportaal" description="Het beveiligde cliëntenportaal van Cocoun: berichten sturen, afspraken plannen en je afspraken bekijken.">
+  <section class="page-head">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Voor cliënten van Cocoun</span>
+        <h1>Mijn Cocoun</h1>
+        <p class="lead">Je persoonlijke, afgeschermde plek tussen de sessies door. Alleen jij en Anne-Lize kunnen zien wat hier staat.</p>
+        <ul class="feature-list">
+          <li><span class="ico">✉</span><div><strong>Veilige berichten</strong><span>Stel een praktische vraag of laat iets weten, zonder gewone e-mail. Anne-Lize antwoordt binnen 2 werkdagen.</span></div></li>
+          <li><span class="ico">◷</span><div><strong>Afspraken plannen</strong><span>Zie wanneer er plaats is en vraag zelf een moment aan. Je krijgt een bevestiging zodra de afspraak vastligt.</span></div></li>
+          <li><span class="ico">✓</span><div><strong>Overzicht van je afspraken</strong><span>Je komende en vorige sessies op één plek, met de mogelijkheid om tijdig te verzetten of te annuleren.</span></div></li>
+        </ul>
+        <p style="margin-top:24px;color:var(--muted);font-size:1rem">Het portaal is niet bedoeld voor dringende hulp. In nood bel je de Zelfmoordlijn op 1813, je huisarts, of 112.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.6rem">Inloggen</h2>
+        <p class="demo-note"><strong>Demo:</strong> dit is een voorbeeld. Log in met <code>demo@cocoun.be</code> en wachtwoord <code>demo</code>. Er wordt niets echt verstuurd of bewaard.</p>
+        <form class="form" id="login">
+          <label>E-mailadres<input name="email" type="email" autocomplete="username" required /></label>
+          <label>Wachtwoord<input name="pw" type="password" autocomplete="current-password" required /></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Inloggen</button>
+          <p class="hint" style="margin:0">Nog geen toegang? Je krijgt een uitnodiging na je eerste gesprek. <a href="/contact/">Contact</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    const f = document.getElementById('login') as HTMLFormElement;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      if (String(d.get('email')).trim().toLowerCase() === 'demo@cocoun.be' && d.get('pw') === 'demo') {
+        try { sessionStorage.setItem('cocoun-demo', '1'); } catch {}
+        location.href = '/clientenportaal/mijn-cocoun/';
+      } else {
+        document.getElementById('err')!.textContent = 'Deze combinatie klopt niet. Gebruik de demogegevens hierboven.';
+      }
+    });
+  </script>
+</Base>

@@ -1,0 +1,41 @@
+---
+import Img from '../../components/Img.astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { talkQuotes } from '../../components/Quotes.astro';
+const items = (await getCollection('spreken')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Lezingen & workshops over mentale gezondheid" description="Lezingen, workshops en studiedagen voor scholen, zorgprofessionals, bedrijven en verenigingen rond mentale gezondheid, relaties en veerkracht.">
+  <section class="page-head">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Voor scholen, organisaties & verenigingen</span>
+        <h1>Lezingen & workshops</h1>
+        <p class="lead">Inhoudelijk sterk én meteen toepasbaar. Over zelfbeeld, veerkracht, rouw, ADHD, hoogbegaafdheid en sociale angst, afgestemd op jullie groep.</p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/?onderwerp=lezing">Vraag een lezing aan</a><a class="btn btn-ghost" href="#formats">Bekijk de formats</a></div>
+      </div>
+      <Img src="https://cocoun.be/upload/IMG-20230921-WA0017.jpg" alt="Anne-Lize Stassen tijdens een lezing" />
+    </div>
+  </section>
+  <section class="section alt" id="formats">
+    <div class="wrap">
+      <div class="grid">
+        {items.map((s) => (
+          <a class="card" href={`/lezingen-en-workshops/${s.id}/`}>
+            <h3>{s.data.menu}</h3><p>{s.data.description}</p><span class="more">Lees meer →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section deep">
+    <div class="wrap">
+      <span class="eyebrow">Wat deelnemers zeggen</span>
+      <h2>Eerder te gast bij</h2>
+      <p class="lead">LinkedIn (Amsterdam), de Belgische Federatie voor Reumatologie, de Belgische Federatie voor Tandartsen, GO! Maaseik en verschillende Europese Scholen.</p>
+      <div class="quotes" style="margin-top:32px">
+        {talkQuotes.map((q) => <figure class="quote"><p>“{q.text}”</p><cite>{q.who}</cite></figure>)}
+      </div>
+    </div>
+  </section>
+</Base>
