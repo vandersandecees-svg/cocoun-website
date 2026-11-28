@@ -1,0 +1,7 @@
+{
+  "name": "cocoun-site",
+  "type": "module",
+  "private": true,
+  "scripts": { "build": "node build-from-github.mjs" },
+  "dependencies": {}
+}
