@@ -1,0 +1,47 @@
+---
+// Rustige fotowissel bovenaan de homepagina. Alleen de eerste foto laadt meteen;
+// de rest wordt pas opgehaald als de pagina klaar is, zodat de site snel blijft.
+import { getImage } from 'astro:assets';
+import a from '../assets/images/therapiegesprek.webp';
+import b from '../assets/images/gesprek-klembord.webp';
+import c from '../assets/images/gesprek-praktijk.webp';
+import d from '../assets/images/gesprek-zetel.webp';
+import e from '../assets/images/gesprek-koppel.webp';
+const photos = [
+  [a, 'Therapeut maakt notities tijdens een gesprek'],
+  [b, 'Therapeut met klembord in gesprek met een jongeman'],
+  [c, 'Gesprek in een lichte, rustige praktijkruimte'],
+  [d, 'Therapeut luistert naar een cliënt in de zetel'],
+  [e, 'Koppel in gesprek met een therapeut'],
+] as const;
+const sizes = '(max-width: 720px) 92vw, 560px';
+const slides = await Promise.all(photos.map(async ([src, alt]) => {
+  const img = await getImage({ src, width: 960, widths: [360, 560, 800, 960], sizes, format: 'webp' });
+  return { src: img.src, srcset: img.srcSet.attribute, alt };
+}));
+---
+<div class="hero-slides" data-slides>
+  {slides.map((s, i) => i === 0
+    ? <img class="active" src={s.src} srcset={s.srcset} sizes={sizes} alt={s.alt} width="960" height="1200" loading="eager" fetchpriority="high" />
+    : <img data-src={s.src} data-srcset={s.srcset} sizes={sizes} alt={s.alt} width="960" height="1200" aria-hidden="true" decoding="async" />)}
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-slides]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (box && !still) {
+    const imgs = [...box.querySelectorAll('img')];
+    const start = () => {
+      imgs.forEach((im) => { if (im.dataset.src) { im.srcset = im.dataset.srcset!; im.src = im.dataset.src; } });
+      let i = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const next = imgs[(i + 1) % imgs.length];
+        if (!next.complete) return; // wacht tot de volgende foto er is
+        imgs[i].classList.remove('active'); imgs[i].setAttribute('aria-hidden', 'true');
+        i = (i + 1) % imgs.length;
+        next.classList.add('active'); next.removeAttribute('aria-hidden');
+      }, 6000);
+    };
+    if (document.readyState === 'complete') setTimeout(start, 1500); else addEventListener('load', () => setTimeout(start, 1500));
+  }
+</script>

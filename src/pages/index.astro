@@ -1,5 +1,6 @@
 ---
 import Img from '../components/Img.astro';
+import HeroSlides from '../components/HeroSlides.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
@@ -30,7 +31,7 @@ const jsonld = {
         </div>
         <div class="hero-meta"><span>1-op-1 gesprekken</span><span>Antwoord binnen 2 werkdagen</span><span>Ook voor Limburg & Maastricht</span></div>
       </div>
-      <div class="hero-photo"><Img src={"/images/therapiegesprek.webp"} alt="Therapeut maakt notities tijdens een gesprek" loading="eager" width={960} /></div>
+      <div class="hero-photo"><HeroSlides /></div>
     </div>
   </section>
 
