@@ -24,6 +24,11 @@ import '../../styles/portal.css';
             <ul class="appts" id="appts"></ul>
           </div>
           <div class="panel">
+            <h2>Van Anne-Lize</h2>
+            <p class="sub">Kleine opdrachten en tips. Helemaal vrijblijvend.</p>
+            <div id="tasks"></div>
+          </div>
+          <div class="panel">
             <h2>Afspraak aanvragen</h2>
             <p class="sub">Kies een dag in het groen en daarna een uur.</p>
             <div class="cal-head"><button type="button" id="prev" aria-label="Vorige maand">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Volgende maand">›</button></div>
@@ -32,11 +37,17 @@ import '../../styles/portal.css';
             <button class="btn btn-primary" id="book" type="button" disabled>Vraag afspraak aan</button>
             <p class="legend" style="margin-top:10px">Annuleren of verzetten kan kosteloos tot 24 uur vooraf.</p>
           </div>
+          <div class="panel">
+            <h2>Facturen</h2>
+            <ul class="appts" id="invoices"></ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
   <script>
+    import { load, save, eur } from '../../scripts/demo-db';
+    const db = load(); const ME = 'sam';
     let ok = false; try { ok = sessionStorage.getItem('cocoun-demo') === '1'; } catch {}
     if (!ok) location.replace('/clientenportaal/');
     const $ = (id: string) => document.getElementById(id)!;
@@ -67,20 +78,52 @@ import '../../styles/portal.css';
       setTimeout(() => { msgs.push({ me: false, t: '(Automatisch bericht in deze demo) Bedankt voor je bericht. Anne-Lize antwoordt binnen 2 werkdagen.', at: 'Nu' }); renderMsgs(); }, 900);
     });
 
-    // Afspraken
-    type Appt = { d: Date; time: string; status: 'Bevestigd' | 'Aangevraagd' | 'Geweest' };
-    const appts: Appt[] = [
-      { d: nextWeekday(-12, 2), time: '17:00', status: 'Geweest' },
-      { d: nextWeekday(3, 2), time: '17:00', status: 'Bevestigd' },
-    ];
+    // Afspraken (gedeeld met de console in deze browser)
+    const LABEL: Record<string, string> = { aangevraagd: 'Aangevraagd', gepland: 'Bevestigd', geweest: 'Geweest', 'tijdig geannuleerd': 'Geannuleerd', 'laat geannuleerd': 'Laat geannuleerd', 'niet opgedaagd': 'Niet gekomen' };
+    const mine = () => db.appts.filter((a) => a.client === ME);
+    const toD = (iso: string) => { const d = new Date(iso + 'T00:00'); return d; };
     const renderAppts = () => {
       $('appts').innerHTML = '';
-      for (const a of [...appts].sort((x, y) => +y.d - +x.d)) {
+      for (const a of [...mine()].sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time)).slice(0, 6)) {
         const li = document.createElement('li');
-        li.innerHTML = `<span>${fmtD(a.d)} · ${a.time}</span>`;
-        const tag = document.createElement('span'); tag.className = 'tag' + (a.status === 'Aangevraagd' ? ' req' : ''); tag.textContent = a.status;
-        if (a.status === 'Geweest') tag.style.cssText = 'background:#eee;color:#777';
+        const sp = document.createElement('span'); sp.textContent = `${fmtD(toD(a.date))} · ${a.time}`; li.append(sp);
+        const tag = document.createElement('span'); tag.className = 'tag' + (a.status === 'aangevraagd' ? ' req' : ''); tag.textContent = LABEL[a.status] ?? a.status;
+        if (a.status !== 'gepland' && a.status !== 'aangevraagd') tag.style.cssText = 'background:#eee;color:#777';
         li.append(tag); $('appts').append(li);
+      }
+    };
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    // Taken
+    const renderTasks = () => {
+      const box = $('tasks'); box.innerHTML = '';
+      const list = db.tasks.filter((t) => t.client === ME);
+      if (!list.length) { box.innerHTML = '<p class="legend">Nog niets.</p>'; return; }
+      for (const t of list) {
+        if (t.status === 'nieuw') t.status = 'bekeken';
+        const el = document.createElement('div'); el.className = 'task' + (t.status === 'gedaan' ? ' done' : '');
+        const h = document.createElement('strong'); h.textContent = t.title; el.append(h);
+        const p = document.createElement('p'); p.textContent = t.body; el.append(p);
+        if (t.status === 'gedaan') { const s = document.createElement('small'); s.textContent = 'Gedaan' + (t.reply ? ' · ' + t.reply : ''); el.append(s); }
+        else {
+          const f = document.createElement('form'); f.className = 'task-reply';
+          f.innerHTML = '<input placeholder="Korte reactie (optioneel)" aria-label="Reactie" maxlength="200"><button class="btn btn-ghost" type="submit">Gedaan</button>';
+          f.onsubmit = (e) => { e.preventDefault(); t.status = 'gedaan'; t.reply = (f.querySelector('input') as HTMLInputElement).value.trim() || undefined; save(db); renderTasks(); };
+          el.append(f);
+        }
+        box.append(el);
+      }
+      save(db);
+    };
+    const renderInvoices = () => {
+      const ul = $('invoices'); ul.innerHTML = '';
+      const list = db.invoices.filter((i) => i.client === ME);
+      if (!list.length) { ul.innerHTML = '<li>Nog geen facturen.</li>'; return; }
+      for (const i of list) {
+        const li = document.createElement('li'); const sp = document.createElement('span');
+        sp.textContent = `${i.no} · ${eur(i.lines.reduce((s, l) => s + l.amount, 0))}` + (i.status === 'open' ? ` · mededeling ${i.ogm}` : '');
+        const tag = document.createElement('span'); tag.className = 'tag' + (i.status === 'open' ? ' req' : ''); tag.textContent = i.status === 'open' ? 'Te betalen' : 'Betaald';
+        li.append(sp, tag); ul.append(li);
       }
     };
 
@@ -88,7 +131,7 @@ import '../../styles/portal.css';
     const SLOTS: Record<number, string[]> = { 1: ['09:00', '10:00', '14:00'], 2: ['16:00', '17:00', '18:00'], 4: ['09:00', '11:00', '15:00', '17:00'] };
     let view = new Date(today.getFullYear(), today.getMonth(), 1);
     let selDay: Date | null = null; let selTime: string | null = null;
-    const isFree = (d: Date) => d > addDays(1) && d < addDays(60) && !!SLOTS[d.getDay()] && !appts.some((a) => +a.d === +d);
+    const isFree = (d: Date) => d > addDays(1) && d < addDays(60) && !!SLOTS[d.getDay()] && !mine().some((a) => a.date === iso(d));
     const renderCal = () => {
       $('month').textContent = view.toLocaleDateString('nl-BE', { month: 'long', year: 'numeric' });
       const cal = $('cal'); cal.innerHTML = '';
@@ -112,11 +155,20 @@ import '../../styles/portal.css';
     $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); };
     $('book').onclick = () => {
       if (!selDay || !selTime) return;
-      appts.push({ d: selDay, time: selTime, status: 'Aangevraagd' });
+      db.appts.push({ id: Math.random().toString(36).slice(2, 10), client: ME, date: iso(selDay), time: selTime, status: 'aangevraagd' }); save(db);
       msgs.push({ me: true, t: `Ik vraag een afspraak aan op ${fmtD(selDay)} om ${selTime}.`, at: 'Nu' });
       selDay = null; selTime = null; renderAppts(); renderCal(); renderSlots(); renderMsgs();
     };
     $('logout').onclick = () => { try { sessionStorage.removeItem('cocoun-demo'); } catch {} location.href = '/clientenportaal/'; };
-    renderMsgs(); renderAppts(); renderCal(); renderSlots();
+    renderMsgs(); renderAppts(); renderTasks(); renderInvoices(); renderCal(); renderSlots();
   </script>
+  <style is:global>
+    .task { padding: 12px 0; border-top: 1px solid var(--line); }
+    .task:first-child { border-top: 0; padding-top: 0; }
+    .task p { margin: 4px 0 8px; font-size: 1rem; }
+    .task.done strong { text-decoration: line-through; color: var(--muted); }
+    .task small { color: var(--sage); font-weight: 600; }
+    .task-reply { display: flex; gap: 8px; flex-wrap: wrap; }
+    .task-reply input { flex: 1; min-width: 160px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+  </style>
 </Base>

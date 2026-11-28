@@ -14,7 +14,7 @@ const i18n = () => ({
       const files = [];
       const walk = (d) => readdirSync(d).forEach((f) => {
         const p = join(d, f);
-        if (statSync(p).isDirectory()) { if (!['_astro', 'images', ...LANGS].includes(f) || d !== out) walk(p); }
+        if (statSync(p).isDirectory()) { if (!['_astro', 'images', 'console', ...LANGS].includes(f) || d !== out) walk(p); }
         else if (f.endsWith('.html')) files.push(p.slice(out.length));
       });
       walk(out);
@@ -38,6 +38,6 @@ const i18n = () => ({
 export default defineConfig({
   site: 'https://cocoun.be',
   trailingSlash: 'always',
-  integrations: [i18n(), sitemap({ filter: (page) => !page.includes('/intakeformulier/') })],
+  integrations: [i18n(), sitemap({ filter: (page) => !/\/(intakeformulier|console)\//.test(page) })],
   image: { domains: ['cocoun.be', 'www.cocoun.be'] },
 });

@@ -97,6 +97,7 @@ import { site } from '../site';
     });
 
     // Demo: kennismakingsmomenten. Later komen deze uit de beschikbaarheid die Anne-Lize instelt.
+    import { load as loadDb, save as saveDb } from '../scripts/demo-db';
     const daysEl = document.getElementById('days')!;
     const bookForm = document.getElementById('book-form') as HTMLFormElement;
     const chosenEl = document.getElementById('chosen')!;
@@ -154,6 +155,11 @@ import { site } from '../site';
       document.getElementById('book-err')!.hidden = missing.length === 0;
       if (missing.length) { missing[0].focus(); return; }
       const tel = (document.getElementById('telefonisch') as HTMLInputElement).checked;
+      try {
+        const fd = new FormData(bookForm); const db = loadDb();
+        db.requests.unshift({ id: Math.random().toString(36).slice(2, 10), name: String(fd.get('naam') ?? ''), email: String(fd.get('email') ?? ''), phone: String(fd.get('telefoon') ?? ''), moment: chosen, phoneOnly: tel, note: String(fd.get('bericht') ?? ''), status: 'nieuw', at: new Date().toLocaleString('nl-BE') });
+        saveDb(db);
+      } catch {}
       document.getElementById('book-done-text')!.textContent =
         `${T(tel ? 'donePhone' : 'doneTeams')} ${chosen}. ${T(tel ? 'donePhoneEnd' : 'doneTeamsEnd')}`;
       bookForm.hidden = true;
