@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import serifFont from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import Leaf from '../components/Leaf.astro';
 import { site, nav } from '../site';
 
@@ -15,6 +17,8 @@ const ogImage = image ?? new URL('/images/anne-lize.webp', Astro.site).href;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />

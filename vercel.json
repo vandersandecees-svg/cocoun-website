@@ -28,5 +28,9 @@
     { "source": "/contact.html", "destination": "/contact/", "permanent": true },
     { "source": "/privacybleid.html", "destination": "/privacy/", "permanent": true },
     { "source": "/privacy-policy.pdf", "destination": "/privacy/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]
 }

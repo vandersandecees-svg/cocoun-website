@@ -37,6 +37,7 @@ const i18n = () => ({
 
 export default defineConfig({
   site: 'https://cocoun.be',
+  build: { inlineStylesheets: 'always' },
   trailingSlash: 'always',
   integrations: [i18n(), sitemap({ filter: (page) => !/\/(intakeformulier|console)\//.test(page) })],
   image: { domains: ['cocoun.be', 'www.cocoun.be'] },
