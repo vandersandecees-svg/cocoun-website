@@ -29,7 +29,7 @@ const i18n = () => ({
           mkdirSync(dirname(target), { recursive: true });
           writeFileSync(target, translatePage(html, dict, lang, missing));
         }
-        logger.info(`${lang}: ${files.length} pages, ${missing.size} untranslated strings`);
+        logger.info(`${lang}: ${files.length} pages, ${missing.size} untranslated strings`); if (process.env.I18N_DEBUG) logger.info([...missing].join(" ¦ "));
       }
     },
   },
