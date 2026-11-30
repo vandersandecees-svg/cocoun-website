@@ -3,6 +3,8 @@ import Img from '../components/Img.astro';
 import HeroSlides from '../components/HeroSlides.astro';
 import { getImage } from 'astro:assets';
 import bosImg from '../assets/images/bos-achtergrond.webp';
+import oogImg from '../assets/images/oog-achtergrond.webp';
+const oog = await getImage({ src: oogImg, width: 960, widths: [640, 960], format: 'webp', quality: 55 });
 const bos = await getImage({ src: bosImg, width: 1920, widths: [640, 1024, 1440, 1920], format: 'webp', quality: 70 });
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -22,7 +24,8 @@ const jsonld = {
 };
 ---
 <Base title="Psychotherapie & coaching in Tongeren | Cocoun" description="Psychotherapeut in Tongeren voor jongeren en volwassenen. 1-op-1 begeleiding bij stress, burn-out, angst, trauma en relaties. Ook voor cliënten uit Limburg en Maastricht." jsonld={jsonld}>
-  <section class="hero">
+  <section class="hero eye-bg">
+    <img class="bg" src={oog.src} srcset={oog.srcSet.attribute} sizes="(max-width: 700px) 640px, 960px" alt="" decoding="async" fetchpriority="low" aria-hidden="true" />
     <div class="wrap">
       <div>
         <span class="eyebrow">Psychotherapie & coaching in Tongeren</span>
