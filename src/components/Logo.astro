@@ -1,0 +1,28 @@
+---
+// Gemoderniseerd Cocoun-logo: "CoCoun" in een lichte klassieke letter, met de gouden draad die uitloopt in een blad.
+interface Props { tagline?: string; light?: boolean }
+const { tagline, light = false } = Astro.props;
+const id = light ? 'goud-l' : 'goud';
+---
+<span class:list={['logo', { light }]}>
+  <span class="logo-name">CoCoun</span>
+  {tagline && <small class="logo-tag">{tagline}</small>}
+  <svg class="logo-thread" viewBox="0 0 240 26" fill="none" aria-hidden="true" preserveAspectRatio="xMinYMid meet">
+    <defs>
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0">
+        <stop offset="0" stop-color="#c9a35a" stop-opacity=".35" />
+        <stop offset=".55" stop-color="#b8893a" />
+        <stop offset="1" stop-color="#d9b56a" />
+      </linearGradient>
+    </defs>
+    <g stroke={`url(#${id})`} stroke-linecap="round">
+      <path d="M2 15 H150" stroke-width="1.3" />
+      <path d="M148 15 C166 3 194 1 220 13 C194 26 166 27 148 15 Z" stroke-width="1.4" />
+      <path d="M152 15 C172 8 196 7 220 13" stroke-width=".9" />
+      <path d="M152 15 C174 21 198 21 220 13" stroke-width=".9" />
+      <path d="M156 15 C176 12 198 11 220 13" stroke-width=".7" opacity=".8" />
+      <path d="M220 13 C226 12 231 14 238 12" stroke-width="1.1" />
+    </g>
+    <ellipse cx="200" cy="11.5" rx="6" ry="3" fill="#b8893a" opacity=".85" transform="rotate(-8 200 11.5)" />
+  </svg>
+</span>
