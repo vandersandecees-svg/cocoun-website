@@ -1,7 +1,7 @@
 ---
-title: Therapie voor jongeren en tieners in Tongeren
-menu: Jongeren (12–25)
-description: Therapie en coaching voor jongeren van 12 tot 25 in Tongeren. Faalangst, stress, zelfbeeld, school en studiekeuze. Ouders kunnen de eerste stap zetten.
+title: Therapie voor kinderen en jongeren in Tongeren
+menu: Kinderen & jongeren
+description: Therapie en coaching voor kinderen, jongeren en jongvolwassenen in Tongeren. Faalangst, stress, zelfbeeld, school en studiekeuze. Ouders kunnen de eerste stap zetten.
 intro: Jong zijn is niet altijd zo onbezorgd als het soms lijkt. Er wordt veel van je verwacht, op school, thuis, in je relaties met anderen en misschien ook door jezelf.
 image: https://cocoun.be/upload/studiekeuze.png
 order: 4
@@ -9,11 +9,11 @@ order: 4
 
 Je moet keuzes maken, presteren, jezelf leren kennen en ondertussen ook nog proberen om ergens bij te horen. Soms wordt dat gewoon te veel. Misschien zit je hoofd voortdurend vol, voel je je angstig of somber, twijfel je aan jezelf of raak je je motivatie kwijt.
 
-In mijn praktijk in Tongeren begeleid ik jongeren en jongvolwassenen die het moeilijk hebben of ergens in vastlopen. Je krijgt er de ruimte om rustig te vertellen wat er speelt, zonder dat je jezelf voortdurend hoeft uit te leggen of te verantwoorden.
+In mijn praktijk in Tongeren begeleid ik kinderen, jongeren en jongvolwassenen die het moeilijk hebben of ergens in vastlopen. Je krijgt er de ruimte om rustig te vertellen wat er speelt, zonder dat je jezelf voortdurend hoeft uit te leggen of te verantwoorden.
 
 ## Voor ouders
 
-Merk je dat je zoon of dochter (12–25) piekert, faalangst heeft, vastloopt op school of zich terugtrekt? Vaak zetten ouders de eerste stap. Je mag gerust contact opnemen om te bespreken wat er speelt. Samen kijken we wat past: soms alleen gesprekken met de jongere, soms met betrokkenheid van thuis.
+Merk je dat je kind piekert, faalangst heeft, vastloopt op school of zich terugtrekt? Vaak zetten ouders de eerste stap. Je mag gerust contact opnemen om te bespreken wat er speelt. Samen kijken we wat past: soms alleen gesprekken met de jongere, soms met betrokkenheid van thuis.
 
 ## Waarvoor kan je bij mij terecht?
 
