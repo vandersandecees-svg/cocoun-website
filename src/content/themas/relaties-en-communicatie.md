@@ -28,6 +28,14 @@ We vertrekken vanuit wat er speelt in jouw relatie(s). Dat kan individueel of sa
 
 We staan stil bij patronen, verwachtingen en hoe jullie met elkaar communiceren. Je krijgt meer inzicht in wat er gebeurt tussen jou en de ander, én concrete manieren om hier anders mee om te gaan.
 
+## Waarom hechtingsgerichte therapie kan helpen
+
+Achter terugkerende ruzies of stiltes zit vaak iets wat moeilijk uit te spreken is. Een jongere die zich terugtrekt, voelt zich misschien onbegrepen. Een partner die verwijten maakt, voelt zich misschien alleen.
+
+In mijn werk met gezinnen en koppels gebruik ik de principes van ABFT (Attachment-Based Family Therapy) om samen te verkennen wat er op zulke momenten speelt. Als je kunt vertellen wat je raakt en je merkt dat de ander luistert, ontstaat er ruimte om anders op elkaar te reageren. Zo kunnen jullie stap voor stap het vertrouwen herstellen en elkaar weer makkelijker vinden.
+
+Voor koppels is er [partnerrelatietherapie](/aanbod/relatietherapie/), voor gezinnen [familietherapie (ABFT)](/aanbod/familietherapie-abft/).
+
 ## Doel
 
 Meer verbinding en wederzijds begrip. Openere en rustigere communicatie. Zodat je je opnieuw meer gehoord en gesteund kan voelen in je relaties.

@@ -28,7 +28,13 @@ import '../../styles/portal.css';
             <p class="sub">Kleine opdrachten en tips. Helemaal vrijblijvend.</p>
             <div id="tasks"></div>
           </div>
-          <div class="panel">
+          <div class="panel" id="ask-panel">
+            <h2>Nieuwe afspraak?</h2>
+            <p class="sub">Stuur Anne-Lize een bericht met de dagen en uren die je passen. Zij stelt dan een moment voor.</p>
+            <button class="btn btn-primary" id="ask" type="button">Bericht sturen</button>
+            <p class="legend" style="margin-top:10px">Annuleren of verzetten kan kosteloos tot 24 uur vooraf.</p>
+          </div>
+          <div class="panel" id="cal-panel" hidden>
             <h2>Afspraak aanvragen</h2>
             <p class="sub">Kies een dag in het groen en daarna een uur.</p>
             <div class="cal-head"><button type="button" id="prev" aria-label="Vorige maand">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Volgende maand">›</button></div>
@@ -158,6 +164,15 @@ import '../../styles/portal.css';
       db.appts.push({ id: Math.random().toString(36).slice(2, 10), client: ME, date: iso(selDay), time: selTime, status: 'aangevraagd' }); save(db);
       msgs.push({ me: true, t: `Ik vraag een afspraak aan op ${fmtD(selDay)} om ${selTime}.`, at: 'Nu' });
       selDay = null; selTime = null; renderAppts(); renderCal(); renderSlots(); renderMsgs();
+    };
+    // Agendabeheer uit (standaard): geen kalender, maar een bericht aan Anne-Lize
+    const agenda = db.settings.agenda === true;
+    $('ask-panel').hidden = agenda; $('cal-panel').hidden = !agenda;
+    $('ask').onclick = () => {
+      const i = $('txt') as HTMLInputElement;
+      if (!i.value.trim()) i.value = 'Ik wil graag een nieuwe afspraak. Deze momenten passen mij: ';
+      i.focus(); i.setSelectionRange(i.value.length, i.value.length);
+      $('send').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     $('logout').onclick = () => { try { sessionStorage.removeItem('cocoun-demo'); } catch {} location.href = '/clientenportaal/'; };
     renderMsgs(); renderAppts(); renderTasks(); renderInvoices(); renderCal(); renderSlots();

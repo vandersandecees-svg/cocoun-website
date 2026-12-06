@@ -5,16 +5,18 @@ export type Tier = 'verlaagd' | 'standaard' | 'solidair';
 export type Client = { id: string; name: string; email: string; phone: string; lang: 'nl' | 'fr' | 'en'; tier: Tier; kind: string; since: string; portal: boolean };
 export type ApptStatus = 'aangevraagd' | 'gepland' | 'geweest' | 'tijdig geannuleerd' | 'laat geannuleerd' | 'niet opgedaagd';
 export type Appt = { id: string; client: string; date: string; time: string; status: ApptStatus; invoice?: string };
-export type Request = { id: string; name: string; email: string; phone: string; moment: string; phoneOnly: boolean; note: string; status: 'nieuw' | 'geaccepteerd' | 'ander moment' | 'geweigerd'; at: string };
+export type Request = { id: string; name: string; email: string; phone: string; moment: string; pref?: string; phoneOnly: boolean; note: string; status: 'nieuw' | 'geaccepteerd' | 'ander moment' | 'geweigerd' | 'gecontacteerd'; at: string };
 export type Task = { id: string; client: string; title: string; body: string; kind: string; sent: string; due?: string; status: 'nieuw' | 'bekeken' | 'gedaan'; reply?: string };
 export type Line = { label: string; amount: number };
 export type Invoice = { id: string; no: string; client: string; date: string; lines: Line[]; status: 'open' | 'betaald'; ogm: string; paidAt?: string };
 export type Mail = { id: string; to: string; subject: string; body: string; at: string };
-export type Settings = { prices: Record<Tier, number>; cancelFraction: number; payDays: number; nextNo: number };
+// agenda: 'agendabeheer aanzetten'. Uit (standaard) = bezoekers en cliënten sturen een aanvraag of bericht en Anne-Lize spreekt zelf een moment af.
+// Aan = een kalender met de momenten die Anne-Lize zelf vrijgeeft.
+export type Settings = { prices: Record<Tier, number>; cancelFraction: number; payDays: number; nextNo: number; agenda?: boolean };
 export type DB = { v: number; clients: Client[]; appts: Appt[]; requests: Request[]; tasks: Task[]; invoices: Invoice[]; mails: Mail[]; settings: Settings };
 
 const KEY = 'cocoun-demo-db';
-const VERSION = 1;
+const VERSION = 2;
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 export const nice = (iso: string, t: string) => new Date(iso + 'T12:00').toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long' }) + ' om ' + t;
@@ -51,8 +53,8 @@ function seed(): DB {
     { id: 'a10', client: 'mark', date: day(0), time: '12:30', status: 'gepland' },
   ];
   const requests: Request[] = [
-    { id: 'r1', name: 'Nora Verhoeven', email: 'nora.demo@example.com', phone: '0470 00 00 06', moment: nice(day(2), '17:30'), phoneOnly: false, note: 'Stress op het werk, slaap slecht.', status: 'nieuw', at: nowStr() },
-    { id: 'r2', name: 'Pieter Smeets', email: 'pieter.demo@example.com', phone: '0470 00 00 07', moment: nice(day(4), '09:00'), phoneOnly: true, note: 'Voor mijn zoon van 14.', status: 'nieuw', at: nowStr() },
+    { id: 'r1', name: 'Nora Verhoeven', email: 'nora.demo@example.com', phone: '0470 00 00 06', moment: '', pref: 'Overdag, behalve woensdag', phoneOnly: false, note: 'Stress op het werk, slaap slecht.', status: 'nieuw', at: nowStr() },
+    { id: 'r2', name: 'Pieter Smeets', email: 'pieter.demo@example.com', phone: '0470 00 00 07', moment: '', pref: 'Liefst dinsdag- of donderdagavond', phoneOnly: true, note: 'Voor mijn zoon van 14.', status: 'nieuw', at: nowStr() },
   ];
   const tasks: Task[] = [
     { id: 't1', client: 'sam', title: 'Drie goede dingen', body: 'Schrijf deze week elke avond drie dingen op die goed gingen, hoe klein ook. Neem ze gerust mee naar de volgende sessie.', kind: 'Oefening', sent: day(-7), status: 'gedaan', reply: 'Lukte 5 van de 7 avonden.' },
@@ -77,3 +79,5 @@ export const eur = (n: number) => n.toLocaleString('nl-BE', { style: 'currency',
 export const price = (db: DB, c: Client) => db.settings.prices[c.tier];
 export const fee = (db: DB, c: Client) => Math.round(price(db, c) * db.settings.cancelFraction * 100) / 100;
 export const billable = (s: ApptStatus) => s === 'geweest' || s === 'laat geannuleerd' || s === 'niet opgedaagd';
+
+export const agendaOn = (db: DB) => db.settings.agenda === true;

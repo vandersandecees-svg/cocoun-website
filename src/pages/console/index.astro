@@ -41,7 +41,7 @@ import '../../styles/portal.css';
   <div class="modal" id="modal" hidden><div class="modal-card"><button class="x" id="modal-x" aria-label="Sluiten">×</button><div id="modal-body"></div></div></div>
 
   <script>
-    import { load, save, reset, uid, nowStr, ogm, eur, price, fee, billable, type DB, type Client, type Task, type Invoice, type Tier } from '../../scripts/demo-db';
+    import { load, save, reset, uid, nowStr, ogm, eur, price, fee, billable, agendaOn, type DB, type Client, type Task, type Invoice, type Tier } from '../../scripts/demo-db';
 
     const $ = (id: string) => document.getElementById(id)!;
     const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -156,11 +156,11 @@ import '../../styles/portal.css';
       },
       aanvragen: () => {
         const portal = db.appts.filter((a) => a.status === 'aangevraagd');
-        return `<div class="panel"><h2>Kennismakingsgesprekken</h2><p class="sub">Pas na "Akkoord" ligt het gesprek vast en krijgt de persoon een bevestigingsmail.</p>
-        <div class="list">${db.requests.map((r) => `<div class="item"><div><strong>${esc(r.name)}</strong> ${statusTag(r.status)}<br><span class="muted">${esc(r.moment)} · ${r.phoneOnly ? 'telefonisch' : 'via Teams'} · ${esc(r.phone)} · ${esc(r.email)}</span>${r.note ? `<br><em>${esc(r.note)}</em>` : ''}</div>
-          <div class="row-actions">${r.status === 'nieuw' ? `<button class="btn btn-primary sm" data-req="ok" data-id="${r.id}">Akkoord met gesprek</button><button class="btn btn-ghost sm" data-req="alt" data-id="${r.id}">Ander moment voorstellen</button><button class="btn btn-ghost sm" data-req="no" data-id="${r.id}">Weigeren</button>` : ''}
-          ${r.status === 'geaccepteerd' && !db.clients.some((c) => c.email === r.email) ? `<button class="btn btn-ghost sm" data-req="client" data-id="${r.id}">Cliënt aanmaken + portaaluitnodiging</button>` : ''}</div></div>`).join('') || '<p>Geen aanvragen.</p>'}</div></div>
-        <div class="panel" style="margin-top:24px"><h2>Consultaanvragen uit het portaal</h2><div class="list">${portal.map((a) => `<div class="item"><div><strong>${esc(cl(a.client).name)}</strong><br><span class="muted">${fmt(a.date)} om ${a.time}</span></div><div class="row-actions"><button class="btn btn-primary sm" data-appt="confirm" data-id="${a.id}">Bevestigen</button><button class="btn btn-ghost sm" data-appt="decline" data-id="${a.id}">Weigeren</button></div></div>`).join('') || '<p class="muted">Geen open aanvragen. Vraag als Sam een afspraak aan in het portaal om dit te testen.</p>'}</div></div>`;
+        return `<div class="panel"><h2>Kennismakingsgesprekken</h2><p class="sub">${agendaOn(db) ? 'Pas na "Akkoord" ligt het gesprek vast en krijgt de persoon een bevestigingsmail.' : 'Aanvragen via de website. Bel of mail de persoon om samen een moment af te spreken, en duid daarna aan dat je contact hebt opgenomen.'}</p>
+        <div class="list">${db.requests.map((r) => `<div class="item"><div><strong>${esc(r.name)}</strong> ${statusTag(r.status)}<br><span class="muted">${r.moment ? esc(r.moment) : 'Nog geen moment' + (r.pref ? ' · voorkeur: ' + esc(r.pref) : '')} · ${r.phoneOnly ? 'telefonisch' : 'via Teams'} · ${esc(r.phone)} · ${esc(r.email)}</span>${r.note ? `<br><em>${esc(r.note)}</em>` : ''}</div>
+          <div class="row-actions">${r.status === 'nieuw' && !r.moment ? `<button class="btn btn-primary sm" data-req="called" data-id="${r.id}">Ik heb contact opgenomen</button><button class="btn btn-ghost sm" data-req="no" data-id="${r.id}">Weigeren</button>` : ''}${r.status === 'nieuw' && r.moment ? `<button class="btn btn-primary sm" data-req="ok" data-id="${r.id}">Akkoord met gesprek</button><button class="btn btn-ghost sm" data-req="alt" data-id="${r.id}">Ander moment voorstellen</button><button class="btn btn-ghost sm" data-req="no" data-id="${r.id}">Weigeren</button>` : ''}
+          ${(r.status === 'geaccepteerd' || r.status === 'gecontacteerd') && !db.clients.some((c) => c.email === r.email) ? `<button class="btn btn-ghost sm" data-req="client" data-id="${r.id}">Cliënt aanmaken + portaaluitnodiging</button>` : ''}</div></div>`).join('') || '<p>Geen aanvragen.</p>'}</div></div>
+        <div class="panel" style="margin-top:24px"><h2>Consultaanvragen uit het portaal</h2><div class="list">${portal.map((a) => `<div class="item"><div><strong>${esc(cl(a.client).name)}</strong><br><span class="muted">${fmt(a.date)} om ${a.time}</span></div><div class="row-actions"><button class="btn btn-primary sm" data-appt="confirm" data-id="${a.id}">Bevestigen</button><button class="btn btn-ghost sm" data-appt="decline" data-id="${a.id}">Weigeren</button></div></div>`).join('') || `<p class="muted">${agendaOn(db) ? 'Geen open aanvragen. Vraag als Sam een afspraak aan in het portaal om dit te testen.' : 'Agendabeheer staat uit: cliënten vragen een afspraak aan via een bericht in Mijn Cocoun.'}</p>`}</div></div>`;
       },
       afspraken: () => {
         const rows = [...db.appts].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
@@ -201,7 +201,14 @@ import '../../styles/portal.css';
           ${(['verlaagd', 'standaard', 'solidair'] as Tier[]).map((t) => `<label>Tarief ${t} (€ per sessie)<input type="number" min="0" step="1" name="${t}" value="${db.settings.prices[t]}"></label>`).join('')}
           <label>Annuleringskost bij late of niet-verantwoorde annulering<select name="frac">${FRACS.map(([v, l]) => `<option value="${v}"${Math.abs(Number(v) - db.settings.cancelFraction) < 0.001 ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Betaaltermijn (dagen)<input type="number" min="0" name="days" value="${db.settings.payDays}"></label>
-          <button class="btn btn-primary">Bewaar</button></form></div>`,
+          <button class="btn btn-primary">Bewaar</button></form></div>
+        <div class="panel" style="max-width:560px;margin-top:24px"><h2>Agenda</h2>
+          <form class="form" id="agenda-form">
+            <label class="switch"><input type="checkbox" name="agenda"${agendaOn(db) ? ' checked' : ''}> <span><strong>Agendabeheer aanzetten</strong></span></label>
+            <p class="sub" style="margin:0">${agendaOn(db)
+              ? 'Aan: bezoekers en cliënten zien een kalender en kiezen zelf een vrij moment. Elk gekozen moment is pas vast nadat jij het bevestigt.'
+              : 'Uit: er staat geen kalender op de website. Nieuwe mensen vullen een kort aanvraagformulier in en cliënten sturen je een bericht. Jij belt of mailt terug om samen een moment af te spreken.'}</p>
+            <button class="btn btn-primary">Bewaar</button></form></div>`,
     };
 
     const clientCard = (id: string) => {
@@ -229,6 +236,7 @@ import '../../styles/portal.css';
         if (act === 'ok') { r.status = 'geaccepteerd'; mail(r.email, 'Bevestiging: je kennismakingsgesprek met Cocoun', `Dag ${r.name.split(' ')[0]},\n\nJe kennismakingsgesprek is vastgelegd op ${r.moment}.\n${r.phoneOnly ? `Anne-Lize belt je op ${r.phone}.` : 'Je kan deelnemen via deze Teams-link: [link wordt automatisch aangemaakt]. Je hoeft niets te installeren.'}\n\nTot dan,\nAnne-Lize Stassen`); toast('Bevestigingsmail verstuurd (demo).'); }
         if (act === 'alt') { r.status = 'ander moment'; mail(r.email, 'Je kennismakingsgesprek: ander moment?', `Dag ${r.name.split(' ')[0]},\n\nHet moment dat je koos, lukt helaas niet. Kies gerust een ander moment via cocoun.be/contact, of antwoord op deze mail.\n\nWarme groet,\nAnne-Lize`); }
         if (act === 'no') { r.status = 'geweigerd'; }
+        if (act === 'called') { r.status = 'gecontacteerd'; }
         if (act === 'client') { const id = uid(); db.clients.push({ id, name: r.name, email: r.email, phone: r.phone, lang: 'nl', tier: 'standaard', kind: 'Nieuw', since: today, portal: true }); mail(r.email, 'Je toegang tot Mijn Cocoun', `Dag ${r.name.split(' ')[0]},\n\nJe kan vanaf nu inloggen in Mijn Cocoun, je persoonlijke en afgeschermde plek tussen de sessies. Stel je wachtwoord in via deze link: [eenmalige link].\nVul daar ook het intakeformulier in.\n\nWarme groet,\nAnne-Lize`); toast('Cliënt aangemaakt en uitgenodigd.'); }
         commit();
       });
@@ -257,12 +265,16 @@ import '../../styles/portal.css';
       st?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(st);
         (['verlaagd', 'standaard', 'solidair'] as Tier[]).forEach((t) => (db.settings.prices[t] = Number(d.get(t)) || 0));
         db.settings.cancelFraction = Number(d.get('frac')); db.settings.payDays = Number(d.get('days')) || 0; commit(); toast('Instellingen bewaard.'); });
+      const ag = v.querySelector<HTMLFormElement>('#agenda-form');
+      ag?.addEventListener('submit', (e) => { e.preventDefault(); db.settings.agenda = (ag.elements.namedItem('agenda') as HTMLInputElement).checked; commit(); toast(db.settings.agenda ? 'Agendabeheer staat aan.' : 'Agendabeheer staat uit.'); });
     }
 
     show();
   </script>
   <style is:global>
     .console button, .modal button { font-family: inherit; }
+    .console .switch { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+    .console .switch input { width: 18px; height: 18px; margin: 0; }
     .console .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .console .tabs button { border: 0; background: transparent; font: inherit; font-size: 1rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--muted); }
     .console .tabs button.on { background: var(--sage); color: #fff; }

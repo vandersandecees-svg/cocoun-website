@@ -1,6 +1,5 @@
 ---
 import Img from '../components/Img.astro';
-import HeroSlides from '../components/HeroSlides.astro';
 import { getImage } from 'astro:assets';
 import bosImg from '../assets/images/bos-achtergrond.webp';
 import oogImg from '../assets/images/oog-achtergrond.webp';
@@ -15,7 +14,7 @@ const aanbod = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.d
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Cocoun',
   description: 'Psychotherapie en coaching in Tongeren. 1-op-1 begeleiding voor jongeren, volwassenen, koppels en families.',
-  url: 'https://cocoun.be/', image: 'https://cocoun.be/images/anne-lize.webp', telephone: '+32473778793', email: site.email,
+  url: 'https://cocoun.be/', image: 'https://cocoun.be/images/anne-lize-welkom.webp', telephone: '+32473778793', email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Herenweg 32', addressLocality: 'Tongeren', postalCode: '3700', addressCountry: 'BE' },
   geo: { '@type': 'GeoCoordinates', latitude: 50.776095, longitude: 5.447944 },
   areaServed: ['Tongeren', 'Limburg', 'Maastricht'],
@@ -37,7 +36,7 @@ const jsonld = {
         </div>
         <div class="hero-meta"><span>1-op-1 gesprekken</span><span>Antwoord binnen 2 werkdagen</span><span>Ook voor Limburg & Maastricht</span></div>
       </div>
-      <div class="hero-photo"><HeroSlides /><a class="podcast-badge" href={site.podcast} rel="noopener" target="_blank"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"></circle><path d="M6.5 9.4c3.7-1.1 8-.8 11.2 1.1M7 12.4c3.1-.9 6.5-.6 9.2.9M7.6 15.2c2.5-.7 5-.5 7.1.7" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"></path></svg><span><small>Tussen keuzes en koffie</small><b>Luister mijn podcast</b></span></a></div>
+      <div class="hero-photo"><Img src={"/images/anne-lize-welkom.webp"} alt="Anne-Lize Stassen, psychotherapeut in Tongeren" width={960} loading="eager" /><a class="podcast-badge" href={site.podcast} rel="noopener" target="_blank"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"></circle><path d="M6.5 9.4c3.7-1.1 8-.8 11.2 1.1M7 12.4c3.1-.9 6.5-.6 9.2.9M7.6 15.2c2.5-.7 5-.5 7.1.7" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"></path></svg><span><small>Tussen keuzes en koffie</small><b>Luister mijn podcast</b></span></a></div>
     </div>
   </section>
 
@@ -54,7 +53,7 @@ const jsonld = {
 
   <section class="section">
     <div class="wrap split">
-      <Img src={"/images/anne-lize-portret.webp"} alt="Portret van Anne-Lize Stassen" loading="lazy" />
+      <Img src={"/images/anne-lize-zetel.webp"} alt="Anne-Lize Stassen in haar praktijk" loading="lazy" style="border-radius:var(--radius)" />
       <div>
         <span class="eyebrow">10 jaar Cocoun</span>
         <h2>Ik ben Anne-Lize Stassen</h2>

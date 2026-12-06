@@ -32,3 +32,5 @@ Een EMDR-traject is meestal kort en gericht:
 3. 1 of meerdere nagesprekken
 
 We werken steeds op jouw tempo en met aandacht voor veiligheid en vertrouwen.
+
+EMDR kan in Tongeren en ook [in de Zorgtoren in Geel](/samenwerkingen/#zorgtoren).

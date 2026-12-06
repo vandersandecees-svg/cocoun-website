@@ -1,7 +1,7 @@
 ---
-title: Relatietherapie in Tongeren voor koppels
-menu: Relatietherapie
-description: Relatietherapie in Tongeren voor koppels die vastlopen in communicatie, conflicten of afstand. Begeleiding om opnieuw verbinding te vinden.
+title: Partnerrelatietherapie in Tongeren voor koppels
+menu: Partnerrelatietherapie
+description: Partnerrelatietherapie in Tongeren voor koppels die vastlopen in communicatie, conflicten of afstand. Begeleiding om opnieuw verbinding te vinden.
 intro: Blijven jullie in dezelfde discussies terechtkomen? Of voelt het al langer stroef tussen jullie?
 image: https://cocoun.be/upload/levenspartners.png
 order: 3
@@ -9,7 +9,7 @@ order: 3
 
 Gesprekken lopen vast, escaleren snel of worden net vermeden. Wat je ook probeert, jullie lijken telkens in hetzelfde patroon terecht te komen. Dat is vaak het moment waarop koppels hulp zoeken.
 
-## Wanneer relatietherapie helpend kan zijn
+## Wanneer partnerrelatietherapie helpend kan zijn
 
 - Jullie blijven in dezelfde conflicten vastzitten
 - Gesprekken eindigen in verwijten, stilte of afstand
@@ -18,7 +18,7 @@ Gesprekken lopen vast, escaleren snel of worden net vermeden. Wat je ook probeer
 
 ## Hoe we samen werken
 
-In relatietherapie maken we zichtbaar wat er tussen jullie gebeurt. Niet alleen wat jullie zeggen, maar vooral hoe jullie elkaar beïnvloeden. We werken aan:
+In partnerrelatietherapie maken we zichtbaar wat er tussen jullie gebeurt. Niet alleen wat jullie zeggen, maar vooral hoe jullie elkaar beïnvloeden. We werken aan:
 
 - anders leren communiceren
 - beter begrijpen wat er onder de spanning zit
@@ -28,4 +28,4 @@ Ik zorg voor een veilige en duidelijke structuur waarin beide partners gehoord w
 
 ## Praktisch
 
-Sessies gaan door met beide partners. Indien nodig kunnen we tijdelijk individueel werken.
+Sessies gaan door met beide partners. Indien nodig kunnen we tijdelijk individueel werken. Partnerrelatietherapie kan in Tongeren en ook [in de Zorgtoren in Geel](/samenwerkingen/#zorgtoren).

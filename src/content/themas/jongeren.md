@@ -2,10 +2,16 @@
 title: Therapie voor kinderen en jongeren in Tongeren
 menu: Kinderen & jongeren
 description: Therapie en coaching voor kinderen, jongeren en jongvolwassenen in Tongeren. Faalangst, stress, zelfbeeld, school en studiekeuze. Ouders kunnen de eerste stap zetten.
-intro: Jong zijn is niet altijd zo onbezorgd als het soms lijkt. Er wordt veel van je verwacht, op school, thuis, in je relaties met anderen en misschien ook door jezelf.
+intro: Bij Cocoun begeleid ik al vele jaren kinderen en jongeren. De wereld waarin ze opgroeien verandert, maar hun behoefte om zich veilig, gezien en begrepen te voelen blijft.
 image: https://cocoun.be/upload/studiekeuze.png
 order: 4
 ---
+
+Als systeemtherapeut kijk ik samen met je kind en met jullie als ouders naar wat er speelt, thuis, op school en in andere belangrijke relaties. Samen zoeken we wat je kind nodig heeft en hoe jullie het daarin kunnen steunen.
+
+## Voor jongeren
+
+Jong zijn is niet altijd zo onbezorgd als het soms lijkt. Er wordt veel van je verwacht, op school, thuis, in je relaties met anderen en misschien ook door jezelf.
 
 Je moet keuzes maken, presteren, jezelf leren kennen en ondertussen ook nog proberen om ergens bij te horen. Soms wordt dat gewoon te veel. Misschien zit je hoofd voortdurend vol, voel je je angstig of somber, twijfel je aan jezelf of raak je je motivatie kwijt.
 

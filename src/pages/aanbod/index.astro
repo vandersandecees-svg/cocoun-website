@@ -4,7 +4,7 @@ import Overview from '../../components/Overview.astro';
 const items = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Overview title="Aanbod therapie en coaching" eyebrow="Hoe ik werk"
-  description="Individuele therapie, EMDR, relatietherapie en familietherapie (ABFT) bij Cocoun in Tongeren."
+  description="Individuele therapie, EMDR, partnerrelatietherapie en familietherapie (ABFT) bij Cocoun in Tongeren."
   lead="Ik begeleid kinderen, jongeren, volwassenen, koppels en families om sterker te staan in hun relaties en omgeving. Er is geen vaste methode voor iedereen: na een eerste gesprek kiezen we samen de aanpak die bij jou of jullie past."
   items={items} base="/aanbod/">
   <div class="split" style="margin-top:64px">
@@ -13,7 +13,7 @@ const items = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.da
       <p>Een sessie duurt 55 minuten. Na het intakegesprek bekijken we samen hoe we de begeleiding het best aanpakken en hoe lang die ongeveer duurt.</p>
       <p>Je kan je afspraak kosteloos annuleren tot 24 uur op voorhand. Bij een latere of niet-verantwoorde annulering, of als je niet komt opdagen, wordt een derde van de prijs van een consult aangerekend.</p>
     </div>
-    <div class="card"><h3>Terugbetaling</h3><p>Veel ziekenfondsen (mutualiteiten) betalen een deel van psychotherapie terug, vaak voor een beperkt aantal sessies per jaar. Je krijgt na elke sessie een attest. Vraag bij je ziekenfonds na wat je terugkrijgt; ook sommige hospitalisatieverzekeringen komen tussen.</p></div>
+    <div class="card"><h3>Terugbetaling</h3><p>Veel ziekenfondsen (mutualiteiten) betalen een deel van psychotherapie terug, vaak voor een beperkt aantal sessies per jaar. Vraag bij je ziekenfonds na hoeveel je terugkrijgt. Ook sommige hospitalisatieverzekeringen komen tussen.</p></div>
   </div>
 
   <section id="tarieven" style="margin-top:72px">

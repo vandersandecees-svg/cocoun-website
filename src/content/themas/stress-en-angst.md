@@ -20,6 +20,13 @@ Ook jongeren die kampen met prestatiedruk of schoolstress kunnen hier terecht, n
 - Stress en spanning in het dagelijks leven
 - Moeite met ontspannen of slapen
 - Het gevoel dat alles te veel wordt
+- Faalangst bij toetsen, presentaties of belangrijke gesprekken
+
+## Faalangst
+
+Een toets, presentatie of belangrijk gesprek kan spanning oproepen. Bij positieve faalangst helpt die spanning je om je voor te bereiden en je te concentreren. Bij negatieve faalangst zit de angst om fouten te maken je in de weg. Je blokkeert, stelt uit of durft iets niet te proberen.
+
+Bij Cocoun kijken we samen waar die spanning vandaan komt en hoe je ermee kunt omgaan.
 
 ## Hoe gaan we te werk?
 
