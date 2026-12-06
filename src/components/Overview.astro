@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-interface Props { title: string; description: string; eyebrow: string; lead: string; items: any[]; base: string; }
-const { title, description, eyebrow, lead, items, base } = Astro.props;
+import { getImage } from 'astro:assets';
+import bosImg from '../assets/images/bos-achtergrond.webp';
+interface Props { title: string; description: string; eyebrow: string; lead: string; items: any[]; base: string; bos?: boolean }
+const { title, description, eyebrow, lead, items, base, bos = false } = Astro.props;
+const bosBg = bos ? await getImage({ src: bosImg, width: 1920, widths: [640, 1024, 1440, 1920], format: 'webp', quality: 70 }) : null;
 ---
 <Base title={title} description={description}>
   <section class="page-head">
@@ -11,7 +14,8 @@ const { title, description, eyebrow, lead, items, base } = Astro.props;
       <p class="lead narrow">{lead}</p>
     </div>
   </section>
-  <section style="padding-bottom:96px">
+  <section class:list={[{ 'themes-bg': bos }]} style={bos ? 'padding:64px 0 96px' : 'padding-bottom:96px'}>
+    {bosBg && <img class="bg" src={bosBg.src} srcset={bosBg.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />}
     <div class="wrap">
       <div class="grid">
         {items.map((s, i) => (
