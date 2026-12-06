@@ -219,3 +219,6 @@ details.faq p { margin: 10px 0 0; color: var(--muted); }
 [hidden] { display: none !important; }
 /* Lange Nederlandse woorden (bv. Partnerrelatietherapie) netjes laten afbreken */
 h1, h2, h3, .card h3 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.site-footer a.social { display: inline-flex; align-items: center; gap: 9px; }
+.site-footer a.social svg { width: 16px; height: 16px; fill: #d9bd8a; flex: none; }
+.site-footer a.social:hover svg { fill: #fff; }
