@@ -1,6 +1,6 @@
 ---
 title: Partnerrelatietherapie in Tongeren voor koppels
-menu: Partnerrelatietherapie
+menu: Partner­relatietherapie
 description: Partnerrelatietherapie in Tongeren voor koppels die vastlopen in communicatie, conflicten of afstand. Begeleiding om opnieuw verbinding te vinden.
 intro: Blijven jullie in dezelfde discussies terechtkomen? Of voelt het al langer stroef tussen jullie?
 image: https://cocoun.be/upload/levenspartners.png
