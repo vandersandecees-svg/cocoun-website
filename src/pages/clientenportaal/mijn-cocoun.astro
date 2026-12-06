@@ -13,7 +13,7 @@ import '../../styles/portal.css';
       <div class="portal-grid">
         <div class="panel chat">
           <h2>Berichten</h2>
-          <p class="sub">Met Anne-Lize · antwoord binnen 2 werkdagen</p>
+          <p class="sub">Met Anne-Lize · ze krijgt een melding per e-mail en antwoordt binnen 2 werkdagen</p>
           <div class="msgs" id="msgs" aria-live="polite"></div>
           <form id="send"><input id="txt" placeholder="Schrijf een bericht…" autocomplete="off" aria-label="Bericht" /><button class="btn btn-primary" type="submit">Stuur</button></form>
         </div>
@@ -81,6 +81,8 @@ import '../../styles/portal.css';
     ($('send') as HTMLFormElement).addEventListener('submit', (e) => {
       e.preventDefault(); const i = $('txt') as HTMLInputElement; const t = i.value.trim(); if (!t) return;
       msgs.push({ me: true, t, at: 'Nu' }); i.value = ''; renderMsgs();
+      // Melding per e-mail aan Anne-Lize, zonder de inhoud (privacy). In de demo zichtbaar onder 'Verzonden e-mails' in de console.
+      db.mails.unshift({ id: Math.random().toString(36).slice(2, 10), to: 'anne-lize@cocoun.be', subject: 'Nieuw bericht van Sam Janssens in Mijn Cocoun', body: 'Dag Anne-Lize,\n\nSam Janssens stuurde je een nieuw bericht in Mijn Cocoun.\nLees en beantwoord het via de console.\n(Voor de privacy staat de inhoud niet in deze e-mail.)', at: new Date().toLocaleString('nl-BE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }); save(db);
       setTimeout(() => { msgs.push({ me: false, t: '(Automatisch bericht in deze demo) Bedankt voor je bericht. Anne-Lize antwoordt binnen 2 werkdagen.', at: 'Nu' }); renderMsgs(); }, 900);
     });
 
