@@ -1,0 +1,113 @@
+---
+// Kennispagina, vooral voor vindbaarheid in Google. Enkel gelinkt in de footer (Snel naar).
+// Elke samenvatting is in eigen woorden geschreven en verwijst naar de oorspronkelijke bron.
+import Base from '../layouts/Base.astro';
+
+const items = [
+  {
+    date: '30 maart 2026',
+    iso: '2026-03-30',
+    title: 'Burn-out en depressie bij zelfstandigen bijna verdubbeld',
+    body: [
+      'Nieuwe cijfers van het RIZIV, verzameld door UNIZO, tonen dat het aantal zelfstandigen dat langdurig thuis zit met een psychische aandoening steeg van 6.005 in 2018 naar 10.223 in 2024. Dat is een toename met ruim 70%. Meer dan één op de vijf langdurig zieke zelfstandigen is thuis door burn-out of depressie. De grootste stijging zie je bij dertigers.',
+      'Ondernemers dragen vaak alleen de verantwoordelijkheid, en geldzorgen en werkdruk lopen door in het gezinsleven. Wie merkt dat de stress blijft hangen, slecht slaapt of nergens nog energie voor heeft, wacht beter niet tot het niet meer gaat. Hulp bij stress en burn-out kan vroeg al het verschil maken.',
+    ],
+    more: { href: '/therapie/burn-out-en-depressie/', label: 'Lees meer over burn-out en depressie' },
+    src: { href: 'https://www.unizo.be/berichten/pers/burn-out-en-depressie-bij-zelfstandigen-bijna-verdubbeld-zes-jaar-ook-langdurige', label: 'UNIZO, persbericht op basis van RIZIV-cijfers' },
+  },
+  {
+    date: 'Gezondheidsenquête 2023-2024',
+    iso: '2025-10-28',
+    title: 'Bijna één Belg op vijf heeft een angst- of depressieve stoornis',
+    body: [
+      'Volgens de Gezondheidsenquête van Sciensano had in 2023-2024 bijna 18% van de Belgen vanaf 15 jaar een angst- en/of depressieve stoornis, tegenover ruim 14% in 2018. Ook het aantal mensen met suïcidale gedachten nam toe, tot 5,5% in het voorbije jaar. Psychische klachten komen vaker voor bij vrouwen en bij jongvolwassenen van 15 tot 24 jaar.',
+      'Angst, piekeren en somberheid zijn dus geen zeldzaamheid, en je hoeft er niet mee alleen te blijven. Een gesprek met een psycholoog of psychotherapeut helpt om te begrijpen wat er speelt. Denk je aan zelfdoding, praat er dan meteen over: de Zelfmoordlijn is gratis en anoniem bereikbaar op 1813.',
+    ],
+    more: { href: '/therapie/stress-en-angst/', label: 'Lees meer over stress en angst' },
+    src: { href: 'https://www.sciensano.be/sites/default/files/infographic_mh_nl.pdf', label: 'Sciensano, Gezondheidsenquête 2023-2024: psychische stoornissen' },
+  },
+  {
+    date: 'Sinds 1 april 2024',
+    iso: '2024-04-01',
+    title: 'Terugbetaling van een psycholoog via de netwerken geestelijke gezondheid',
+    body: [
+      'Via de netwerken voor geestelijke gezondheid betaalt het RIZIV eerstelijnspsychologische zorg terug bij psychologen en orthopedagogen die daarvoor een overeenkomst hebben. Volwassenen betalen er 11 euro per individuele sessie (4 euro met verhoogde tegemoetkoming), en de eerste sessie is gratis. Kinderen en jongeren tot en met 23 jaar betalen niets. Het aantal terugbetaalde sessies is wel beperkt.',
+      'Daarnaast betalen veel ziekenfondsen een deel van psychotherapie terug, en sommige hospitalisatieverzekeringen komen tussen. Vraag bij je ziekenfonds na wat voor jou geldt.',
+    ],
+    more: { href: '/aanbod/', label: 'Praktische info, tarieven en terugbetaling bij Cocoun' },
+    src: { href: 'https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/wat-het-ziekenfonds-terugbetaalt/geestelijke-gezondheidszorg/eerstelijns-psychologische-zorg-in-een-netwerk-voor-geestelijke-gezondheid', label: 'RIZIV, eerstelijns psychologische zorg in een netwerk' },
+  },
+  {
+    date: '14 februari 2024',
+    iso: '2024-02-14',
+    title: 'Wandelen, yoga en krachttraining helpen bij depressie',
+    body: [
+      'Een grote analyse in The BMJ bundelde 218 studies met samen meer dan 14.000 deelnemers. Wandelen of joggen, yoga en krachttraining hadden het duidelijkste effect op depressieve klachten, vooral wanneer de inspanning wat intensiever was. Yoga en krachttraining werden het best volgehouden.',
+      'Beweging vervangt therapie niet, maar het is een sterke bondgenoot. In een traject bij depressie of burn-out kijken we daarom ook naar wat je dagelijks helpt om weer energie op te bouwen.',
+    ],
+    more: { href: '/therapie/burn-out-en-depressie/', label: 'Therapie bij depressie in Tongeren' },
+    src: { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10870815/', label: 'Noetel e.a., The BMJ 2024' },
+  },
+  {
+    date: 'Januari 2024',
+    iso: '2024-01-28',
+    title: 'EMDR blijft een eerste keuze bij trauma',
+    body: [
+      'Een overzichtsartikel in de Journal of Traumatic Stress zet de stand van de wetenschap op een rij: EMDR is onderzocht in meer dan 30 gerandomiseerde studies bij volwassenen en kinderen, en de meeste internationale richtlijnen raden EMDR aan als eerste keuze bij posttraumatische stress (PTSS). Een andere analyse in Psychological Medicine vond dat EMDR even goed werkt als andere bewezen traumatherapieën.',
+      'Voor wie blijft worstelen met herinneringen aan een ingrijpende gebeurtenis, zoals een ongeval, geweld of een plots verlies, is EMDR therapie dus een goed onderbouwde optie.',
+    ],
+    more: { href: '/aanbod/emdr-therapie/', label: 'Meer over EMDR therapie in Tongeren en Geel' },
+    src: { href: 'https://pubmed.ncbi.nlm.nih.gov/38282286/', label: 'Journal of Traumatic Stress 2024' },
+    src2: { href: 'https://pubmed.ncbi.nlm.nih.gov/38173121/', label: 'Psychological Medicine 2024' },
+  },
+  {
+    date: 'Juni 2023',
+    iso: '2023-06-05',
+    title: 'Mild zijn voor jezelf vermindert stress en somberheid',
+    body: [
+      'Onderzoekers bundelden 56 gerandomiseerde studies over oefeningen in zelfcompassie: leren om vriendelijk en begripvol met jezelf om te gaan, in plaats van hard en kritisch. Die oefeningen verminderden depressieve klachten, angst en stress, met kleine tot middelgrote effecten. Voor somberheid en stress bleef een deel van het effect ook na afloop zichtbaar.',
+      'Een negatief zelfbeeld en een strenge innerlijke criticus komen we in therapie vaak tegen. Werken aan zelfcompassie is dan een zinvolle stap naar meer rust en zelfvertrouwen.',
+    ],
+    more: { href: '/therapie/emoties-en-zelfbeeld/', label: 'Lees meer over emoties en zelfbeeld' },
+    src: { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10239723/', label: 'Han & Kim, Mindfulness 2023' },
+  },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Nieuws en onderzoek over mentale gezondheid',
+  hasPart: items.map((i) => ({ '@type': 'Article', headline: i.title, datePublished: i.iso, author: { '@type': 'Organization', name: 'Cocoun' }, isBasedOn: i.src.href })),
+};
+---
+<Base title="Nieuws en onderzoek over mentale gezondheid | Cocoun Tongeren" description="Samenvattingen van recent nieuws en onderzoek over burn-out, depressie, angst, trauma en EMDR, en de terugbetaling van een psycholoog in België. Door Cocoun, psychotherapie in Tongeren." jsonld={jsonld}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Nieuws & onderzoek</span>
+      <h1>Nieuws en onderzoek over mentale gezondheid</h1>
+      <p class="lead">Wat zeggen nieuwe cijfers en studies over stress, burn-out, angst, depressie en trauma? Hier vat Cocoun opvallend nieuws en onderzoek uit de psychologie kort samen, met telkens een link naar de oorspronkelijke bron.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:72px">
+    <div class="wrap narrow">
+      {items.map((i) => (
+        <article class="news-item">
+          <p class="news-date"><time datetime={i.iso}>{i.date}</time></p>
+          <h2>{i.title}</h2>
+          {i.body.map((p) => <p>{p}</p>)}
+          <p class="news-links"><a href={i.more.href}>{i.more.label} →</a></p>
+          <p class="news-src">Bron: <a href={i.src.href} rel="noopener" target="_blank">{i.src.label}</a>{i.src2 && <span>, <a href={i.src2.href} rel="noopener" target="_blank">{i.src2.label}</a></span>}</p>
+        </article>
+      ))}
+      <p class="news-note">Deze samenvattingen zijn algemene informatie en geen persoonlijk advies. Twijfel je of begeleiding iets voor jou is? <a href="/contact/">Neem gerust contact op</a> voor een gratis kennismakingsgesprek. Bij acute nood bel je 112, of de Zelfmoordlijn op 1813.</p>
+    </div>
+  </section>
+  <style is:global>
+    .news-item { padding: 28px 0; border-top: 1px solid var(--line); }
+    .news-item h2 { font-size: 1.55rem; margin-bottom: .4em; }
+    .news-date { margin: 0 0 6px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .news-links { margin: 12px 0 4px; font-weight: 600; }
+    .news-src { margin: 0; font-size: .85rem; color: var(--muted); }
+    .news-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+  </style>
+</Base>

@@ -1,0 +1,46 @@
+---
+// Veelgestelde vragen, vooral voor vindbaarheid in Google. Enkel gelinkt in de footer (Snel naar).
+// Antwoorden volgen wat elders op de site staat; tarieven en annulering staan nog ter controle bij Anne-Lize.
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const faqs = [
+  { q: 'Hoe maak ik een afspraak bij een psycholoog in Tongeren?', a: `Via het <a href="/contact/">contactformulier</a>, telefonisch op ${site.phone} of per e-mail naar ${site.email}. Nieuwe cliënten starten met een gratis kennismakingsgesprek van ongeveer 15 minuten, telefonisch of via Microsoft Teams. Je krijgt antwoord binnen 2 werkdagen.` },
+  { q: 'Waar is de praktijk van Cocoun?', a: `De praktijk is in Tongeren, op ${site.street}, ${site.city}. Voor EMDR en partnerrelatietherapie kan je ook terecht in de ZorgToren in Geel. De praktijk is goed bereikbaar vanuit heel Limburg en vanuit Maastricht.` },
+  { q: 'Kan therapie ook online?', a: 'Ja. Gesprekken kunnen in de praktijk of online via Microsoft Teams. Zo kan je ook begeleiding krijgen als je verder weg woont of weinig tijd hebt.' },
+  { q: 'In welke talen kan ik terecht?', a: 'Begeleiding is mogelijk in het Nederlands, het Frans en het Engels. Expats, internationale gezinnen en professionals zijn van harte welkom.' },
+  { q: 'Voor wie is Cocoun?', a: 'Voor kinderen, jongeren, jongvolwassenen, volwassenen, koppels en families die ergens vastlopen of het even moeilijk hebben.' },
+  { q: 'Met welke klachten kan ik bij een psychotherapeut terecht?', a: 'Onder meer met stress, angst en piekeren, burn-out en depressie, trauma, rouw en verlies, een negatief zelfbeeld, faalangst, problemen in je relatie of gezin, en vragen rond ADHD, autisme of hoogbegaafdheid. Bekijk ook <a href="/therapie/">alle thema\'s</a>.' },
+  { q: 'Welke therapievormen gebruik je?', a: 'Er is geen vaste methode voor iedereen. Afhankelijk van je vraag werk ik onder meer met cognitieve gedragstherapie (CGT), EMDR, schematherapie, Acceptance and Commitment Therapy (ACT), systeemtherapie en Attachment Based Family Therapy (ABFT). Na een eerste gesprek kiezen we samen de aanpak die bij jou past.' },
+  { q: 'Wat is EMDR en wanneer helpt het?', a: 'EMDR is een goed onderzochte therapie voor klachten na een schokkende of ingrijpende gebeurtenis, zoals een ongeval, geweld of een plots verlies. Internationale richtlijnen raden EMDR aan als eerste keuze bij trauma. Lees meer over <a href="/aanbod/emdr-therapie/">EMDR therapie</a>.' },
+  { q: 'Doen jullie ook relatietherapie?', a: 'Ja. Bij partnerrelatietherapie werken we samen aan communicatie, vertrouwen en verbinding. Dat kan in Tongeren, in Geel of online. Lees meer over <a href="/aanbod/relatietherapie/">partnerrelatietherapie</a>.' },
+  { q: 'Kan ik als ouder hulp zoeken voor mijn kind of tiener?', a: 'Ja, ouders kunnen de eerste stap zetten. Bij kinderen en jongeren kijk ik samen met je kind en met jullie als ouders naar wat er speelt, thuis en op school, bijvoorbeeld bij faalangst, stress, somberheid of twijfels over studiekeuze. Lees meer over <a href="/therapie/jongeren/">therapie voor kinderen en jongeren</a>.' },
+  { q: 'Hoe lang duurt een sessie en een traject?', a: 'Een sessie duurt 55 minuten. Na het intakegesprek bekijken we samen hoe we de begeleiding het best aanpakken en hoe lang die ongeveer duurt.' },
+  { q: 'Wat kost een sessie?', a: 'Cocoun werkt met een glijdende schaal: je kiest zelf een verlaagd tarief, het standaardtarief of een solidair tarief, zonder dat je dat hoeft te verantwoorden. Je krijgt bij elk tarief dezelfde begeleiding. Je vindt de tarieven bij het <a href="/aanbod/">aanbod</a>.' },
+  { q: 'Wordt psychotherapie terugbetaald?', a: 'Veel ziekenfondsen (mutualiteiten) betalen een deel van psychotherapie terug, vaak voor een beperkt aantal sessies per jaar. Ook sommige hospitalisatieverzekeringen komen tussen. Vraag bij je ziekenfonds na hoeveel je terugkrijgt.' },
+  { q: 'Wat als ik mijn afspraak moet annuleren?', a: 'Je kan je afspraak kosteloos annuleren tot 24 uur op voorhand. Bij een latere of niet-verantwoorde annulering, of als je niet komt opdagen, wordt een derde van de prijs van een consult aangerekend.' },
+  { q: 'Begeleid je ook ondernemers, leidinggevenden en teams?', a: 'Ja. Samen met Ameno HR begeleid ik zelfstandigen, kmo\'s, leidinggevenden en hun teams, bijvoorbeeld bij stress, werkdruk en communicatie. Ik geef ook <a href="/lezingen-en-workshops/">lezingen en workshops</a>. Bekijk ook de <a href="/samenwerkingen/">samenwerkingen</a>.' },
+];
+
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+};
+---
+<Base title="Veelgestelde vragen over therapie | Cocoun, psycholoog in Tongeren" description="Antwoorden op veelgestelde vragen over psychotherapie bij Cocoun in Tongeren: afspraak maken, online therapie, talen, EMDR, relatietherapie, kinderen en jongeren, tarieven en terugbetaling." jsonld={jsonld}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Veelgestelde vragen</span>
+      <h1>Veelgestelde vragen over therapie bij Cocoun</h1>
+      <p class="lead">Je overweegt om een psycholoog of psychotherapeut in Tongeren te contacteren, maar je hebt nog vragen? Hier vind je de antwoorden op de vragen die het vaakst gesteld worden.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:72px">
+    <div class="wrap narrow">
+      {faqs.map((f) => <details class="faq"><summary>{f.q}</summary><p set:html={f.a} /></details>)}
+      <p class="news-note" style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)">Staat je vraag er niet bij? <a href="/contact/">Neem gerust contact op</a>.</p>
+    </div>
+  </section>
+</Base>

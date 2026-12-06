@@ -2,6 +2,7 @@
 import Img from '../../components/Img.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import BosBg from '../../components/BosBg.astro';
 import { talkQuotes } from '../../components/Quotes.astro';
 const items = (await getCollection('spreken')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -17,9 +18,10 @@ const items = (await getCollection('spreken')).sort((a, b) => a.data.order - b.d
       <Img src="https://cocoun.be/upload/IMG-20230921-WA0017.jpg" alt="Anne-Lize Stassen tijdens een lezing" frame />
     </div>
   </section>
-  <section class="section alt" id="formats">
+  <section class="section alt themes-bg" id="formats">
+    <BosBg />
     <div class="wrap">
-      <div class="grid">
+      <div class="grid grid-center">
         {items.map((s) => (
           <a class="card" href={`/lezingen-en-workshops/${s.id}/`}>
             <h3>{s.data.menu}</h3><p>{s.data.description}</p><span class="more">Lees meer →</span>

@@ -27,7 +27,8 @@ const i18n = () => ({
           const html = readFileSync(join(out, f), 'utf8');
           const target = join(out, lang, f);
           mkdirSync(dirname(target), { recursive: true });
-          writeFileSync(target, translatePage(html, dict, lang, missing));
+          // Gestructureerde data van FAQ/nieuws is Nederlandstalig: niet meegeven op vertaalde pagina's (moet overeenkomen met zichtbare tekst).
+          writeFileSync(target, translatePage(html, dict, lang, missing).replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"(?:FAQPage|CollectionPage)"[\s\S]*?<\/script>/g, ''));
         }
         logger.info(`${lang}: ${files.length} pages, ${missing.size} untranslated strings`); if (process.env.I18N_DEBUG) logger.info([...missing].join(" ¦ "));
       }

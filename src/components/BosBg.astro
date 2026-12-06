@@ -1,0 +1,7 @@
+---
+// De bos/bladeren-achtergrond van de homepage. Gebruik binnen een <section class="... themes-bg">.
+import { getImage } from 'astro:assets';
+import bosImg from '../assets/images/bos-achtergrond.webp';
+const bos = await getImage({ src: bosImg, width: 1920, widths: [640, 1024, 1440, 1920], format: 'webp', quality: 70 });
+---
+<img class="bg" src={bos.src} srcset={bos.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />
