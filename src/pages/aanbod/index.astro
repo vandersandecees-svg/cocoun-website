@@ -6,7 +6,7 @@ const items = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.da
 <Overview title="Aanbod therapie en coaching" eyebrow="Hoe ik werk"
   description="Individuele therapie, EMDR, partnerrelatietherapie en familietherapie (ABFT) bij Cocoun in Tongeren."
   lead="Ik begeleid kinderen, jongeren, volwassenen, koppels en families om sterker te staan in hun relaties en omgeving. Er is geen vaste methode voor iedereen: na een eerste gesprek kiezen we samen de aanpak die bij jou of jullie past."
-  items={items} base="/aanbod/">
+  items={items} base="/aanbod/" bos>
   <div class="split" style="margin-top:64px">
     <div>
       <h2>Praktisch</h2>
@@ -19,7 +19,7 @@ const items = (await getCollection('aanbod')).sort((a, b) => a.data.order - b.da
   <section id="tarieven" style="margin-top:72px">
     <h2>Tarieven</h2>
     <p class="lead narrow">Goede begeleiding mag niet afhangen van wat je kan betalen. Daarom werk ik met een glijdende schaal: je kiest zelf het tarief dat bij jouw situatie past. Je hoeft dat niet te verantwoorden.</p>
-    <div class="grid tarieven" style="margin-top:28px">
+    <div class="grid grid-center tarieven" style="margin-top:28px">
       <div class="card"><h3>Verlaagd tarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Voor wie het financieel krap heeft, zoals studenten, mensen met een uitkering of wie alleen een gezin draagt.</p></div>
       <div class="card"><h3>Standaardtarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Het gewone tarief voor een sessie van 55 minuten.</p></div>
       <div class="card"><h3>Solidair tarief</h3><p class="prijs">€ [..] <small>per sessie</small></p><p>Altijd vrijblijvend. Wie wat meer kan bijdragen, maakt het mogelijk dat ook mensen met weinig middelen hier terechtkunnen.</p></div>

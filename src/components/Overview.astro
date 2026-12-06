@@ -27,7 +27,8 @@ const bosBg = bos ? await getImage({ src: bosImg, width: 1920, widths: [640, 102
           </a>
         ))}
       </div>
-      <slot />
+      {!bos && <slot />}
     </div>
   </section>
+  {bos && Astro.slots.has('default') && <section style="padding-bottom:96px"><div class="wrap"><slot /></div></section>}
 </Base>
