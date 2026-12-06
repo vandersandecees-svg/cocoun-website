@@ -184,7 +184,7 @@ details.faq p { margin: 10px 0 0; color: var(--muted); }
 
 /* Logo (gemoderniseerde versie van het oorspronkelijke CoCoun-logo) */
 .logo { display: grid; grid-template-columns: auto; line-height: 1; }
-.logo-name { font-family: var(--serif); font-weight: 300; font-size: 2rem; letter-spacing: .01em; color: #8a3b2b; line-height: .95; }
+.logo-name { font-family: var(--serif); font-weight: 560; font-size: 2rem; letter-spacing: -.005em; color: #8a3b2b; line-height: .95; }
 .logo-tag { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 3px; white-space: nowrap; }
 .brand .logo-thread { width: 270px; height: 29px; margin-top: -2px; }
 .logo.light .logo-name { color: #f1e6d1; }
