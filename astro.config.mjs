@@ -40,5 +40,5 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   trailingSlash: 'always',
   integrations: [i18n(), sitemap({ filter: (page) => !/\/(intakeformulier|console)\//.test(page) })],
-  image: { domains: ['cocoun.be', 'www.cocoun.be'] },
+  image: { domains: ['cocoun.be', 'www.cocoun.be', 'zorgtoren.be', 'www.zorgtoren.be'] },
 });

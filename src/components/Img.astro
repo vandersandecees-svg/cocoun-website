@@ -2,8 +2,9 @@
 // Haalt foto's bij het bouwen op en zet ze om naar kleine, snelle WebP-bestanden.
 // Lukt dat niet (bv. offline), dan valt het terug op de originele foto.
 import { getImage } from 'astro:assets';
-interface Props { src: string; alt?: string; width?: number; sizes?: string; class?: string; style?: string; loading?: 'lazy' | 'eager'; }
-const { src, alt = '', width = 1200, sizes = '(max-width: 720px) 92vw, 560px', loading = 'lazy', ...rest } = Astro.props;
+// frame: subtiel gouden kader met het blad uit het logo; frameStyle gaat naar dat kader, caption eronder.
+interface Props { src: string; alt?: string; width?: number; sizes?: string; class?: string; style?: string; loading?: 'lazy' | 'eager'; frame?: boolean; frameStyle?: string; caption?: string; }
+const { src, alt = '', width = 1200, sizes = '(max-width: 720px) 92vw, 560px', loading = 'lazy', frame = false, frameStyle, caption, ...rest } = Astro.props;
 // Eigen foto's (/images/...) staan ook in src/assets/images, zodat ze verkleind kunnen worden
 const local = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*', { eager: true });
 const asset = src.startsWith('/images/') ? local['../assets' + src]?.default : undefined;
@@ -21,4 +22,6 @@ try {
 // De eerste, grote foto krijgt voorrang bij het laden
 const priority = loading === 'eager' ? { fetchpriority: 'high' } : {};
 ---
-<img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} />
+{frame
+  ? <figure class="leaf-frame" style={frameStyle}><img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} />{caption && <figcaption>{caption}</figcaption>}</figure>
+  : <img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} />}
