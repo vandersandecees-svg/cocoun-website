@@ -31,6 +31,7 @@ import '../../styles/portal.css';
           <button data-tab="taken">Taken</button>
           <button data-tab="facturen">Facturen <span class="count" id="c-inv"></span></button>
           <button data-tab="mails">Verzonden e-mails</button>
+          <button data-tab="website">Website</button>
           <button data-tab="instellingen">Instellingen</button>
         </nav>
         <div id="view"></div>
@@ -196,6 +197,9 @@ import '../../styles/portal.css';
       },
       mails: () => `<div class="panel"><h2>Verzonden e-mails (demo)</h2><p class="sub">Zo zien de automatische e-mails eruit. In de echte versie gaan ze via een Europese e-maildienst.</p>
         <div class="list">${db.mails.map((m) => `<div class="item mail"><div><strong>${esc(m.subject)}</strong> <span class="muted">· aan ${esc(m.to)} · ${esc(m.at)}</span><pre>${esc(m.body)}</pre></div></div>`).join('') || '<p class="muted">Nog geen e-mails. Stuur een taak of accepteer een aanvraag.</p>'}</div></div>`,
+      website: () => `<div class="panel"><h2>Bezoekers van de website</h2><p class="sub">Hoeveel mensen je website bezoeken, welke pagina's ze lezen en hoe ze je vonden. Zonder cookies en zonder individuele bezoekers te herkennen.</p>
+        <div class="stats-periode">${[7, 30, 90].map((d) => `<button class="btn btn-ghost sm${d === statsDagen ? ' on' : ''}" data-dagen="${d}">Laatste ${d} dagen</button>`).join('')}</div>
+        <div id="stats"><p class="muted">Cijfers worden geladen…</p></div></div>`,
       instellingen: () => `<div class="panel" style="max-width:560px"><h2>Tarieven en facturatie</h2><p class="sub">Voorbeeldbedragen: Anne-Lize vult de echte tarieven in.</p>
         <form class="form" id="settings">
           ${(['verlaagd', 'standaard', 'solidair'] as Tier[]).map((t) => `<label>Tarief ${t} (€ per sessie)<input type="number" min="0" step="1" name="${t}" value="${db.settings.prices[t]}"></label>`).join('')}
@@ -220,6 +224,50 @@ import '../../styles/portal.css';
         <h3 style="margin-top:20px">Facturen</h3><ul class="appts">${db.invoices.filter((i) => i.client === id).map((i) => `<li><span>${esc(i.no)} · ${eur(total(i))}</span>${statusTag(i.status)}</li>`).join('') || '<li>Geen.</li>'}</ul>`);
     };
 
+    // ---------- Websitestatistiek (Vercel Web Analytics via /api/stats) ----------
+    type Rij = { sleutel: string; bezoekers: number; weergaven: number };
+    type Stats = { status: string; melding?: string; totaal: { bezoekers: number; weergaven: number }; perDag: Rij[]; paginas: Rij[]; verwijzers: Rij[]; landen: Rij[]; apparaten: Rij[] };
+    let statsDagen = 30;
+    const PAGINANAAM: Record<string, string> = { '/': 'Homepagina', '/contact/': 'Contact', '/over-mij/': 'Over mij', '/aanbod/': 'Aanbod', '/therapie/': 'Therapie', '/veelgestelde-vragen/': 'Veelgestelde vragen', '/nieuws-en-onderzoek/': 'Nieuws & onderzoek' };
+    const voorbeeld = (dagen: number): Stats => {
+      const f = dagen / 30; const r = (s: string, b: number) => ({ sleutel: s, bezoekers: Math.round(b * f), weergaven: Math.round(b * f * 1.6) });
+      const perDag = Array.from({ length: dagen }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (dagen - 1 - i)); const b = Math.round(14 + 8 * Math.sin(i / 2.3) + (i % 7 === 0 ? 6 : 0)); return { sleutel: d.toISOString().slice(0, 10), bezoekers: b, weergaven: Math.round(b * 2.4) }; });
+      const bez = perDag.reduce((s, x) => s + x.bezoekers, 0);
+      return { status: 'voorbeeld', totaal: { bezoekers: bez, weergaven: perDag.reduce((s, x) => s + x.weergaven, 0) }, perDag,
+        paginas: [r('/', 240), r('/therapie/burn-out-en-depressie/', 96), r('/aanbod/emdr-therapie/', 81), r('/contact/', 74), r('/over-mij/', 62), r('/aanbod/relatietherapie/', 48), r('/veelgestelde-vragen/', 31), r('/fr/', 22)],
+        verwijzers: [r('google.com', 280), r('', 120), r('instagram.com', 34), r('facebook.com', 21), r('zorgtoren.be', 9)],
+        landen: [r('BE', 402), r('NL', 51), r('LU', 8), r('FR', 5)],
+        apparaten: [r('mobile', 288), r('desktop', 160), r('tablet', 18)] };
+    };
+    const landNaam = (c: string) => { try { return c ? new Intl.DisplayNames(['nl'], { type: 'region' }).of(c.toUpperCase()) ?? c : 'Onbekend'; } catch { return c || 'Onbekend'; } };
+    const apparaat = (d: string) => ({ desktop: 'Computer', mobile: 'Gsm', tablet: 'Tablet' } as Record<string, string>)[d.toLowerCase()] ?? (d || 'Onbekend');
+    const pagina = (p: string) => { const m = p.match(/^\/(en|fr)(\/.*)$/); const pad = m ? m[2] : p; const seg = pad.split('/').filter(Boolean).pop();
+      const naam = PAGINANAAM[pad] ?? (seg ? seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ') : p); return m ? `${naam} (${m[1].toUpperCase()})` : naam; };
+    const tabel = (titel: string, kolom: string, rows: Rij[], label: (s: string) => string) => {
+      const max = Math.max(1, ...rows.map((x) => x.bezoekers));
+      return `<div class="stats-blok"><h3>${titel}</h3>${rows.length ? `<table class="stats-tabel"><thead><tr><th>${kolom}</th><th>Bezoekers</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(label(x.sleutel))}<span class="bar"><span style="width:${(x.bezoekers / max) * 100}%"></span></span></td><td>${x.bezoekers.toLocaleString('nl-BE')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nog geen bezoeken in deze periode.</p>'}</div>`;
+    };
+    const toonStats = (s: Stats, uitleg = '') => {
+      const el = document.getElementById('stats'); if (!el) return;
+      const max = Math.max(1, ...s.perDag.map((x) => x.bezoekers));
+      el.innerHTML = `${uitleg}
+        <div class="stats-kpi"><div><span>Bezoekers</span><strong>${s.totaal.bezoekers.toLocaleString('nl-BE')}</strong></div><div><span>Bekeken pagina's</span><strong>${s.totaal.weergaven.toLocaleString('nl-BE')}</strong></div></div>
+        <div class="stats-blok"><h3>Bezoekers per dag</h3><div class="stats-dagen">${s.perDag.map((x) => `<span title="${fmt(x.sleutel.slice(0, 10))}: ${x.bezoekers} bezoekers" style="height:${Math.max(2, (x.bezoekers / max) * 100)}%"></span>`).join('')}</div></div>
+        <div class="stats-grid">${tabel("Meest bekeken pagina's", 'Pagina', s.paginas, pagina)}${tabel('Hoe vonden ze je?', 'Via', s.verwijzers, (v) => v || 'Rechtstreeks of onbekend')}${tabel('Land', 'Land', s.landen, landNaam)}${tabel('Toestel', 'Toestel', s.apparaten, apparaat)}</div>`;
+    };
+    async function loadStats() {
+      document.querySelectorAll<HTMLElement>('[data-dagen]').forEach((b) => b.onclick = () => { statsDagen = Number(b.dataset.dagen); render(); });
+      const demo = (reden: string) => toonStats(voorbeeld(statsDagen), `<p class="demo-note"><strong>Voorbeeldcijfers.</strong> ${reden}</p>`);
+      try {
+        const r = await fetch(`/api/stats?dagen=${statsDagen}`, { cache: 'no-store' });
+        const s = r.ok ? await r.json() as Stats : null;
+        if (tab !== 'website') return;
+        if (s?.status === 'ok') toonStats(s);
+        else if (s?.status === 'fout') demo(`De echte cijfers konden niet worden opgehaald (${esc(s.melding ?? '')}).`);
+        else demo('De echte bezoekersaantallen verschijnen hier zodra de meting in Vercel aanstaat en gekoppeld is.');
+      } catch { if (tab === 'website') demo('De echte bezoekersaantallen verschijnen hier zodra de meting in Vercel aanstaat en gekoppeld is.'); }
+    }
+
     function render() {
       document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.tab === tab));
       const nReq = db.requests.filter((r) => r.status === 'nieuw').length + db.appts.filter((a) => a.status === 'aangevraagd').length;
@@ -227,6 +275,7 @@ import '../../styles/portal.css';
       const nInv = db.invoices.filter((i) => i.status === 'open').length; $('c-inv').textContent = nInv ? String(nInv) : '';
       $('view').innerHTML = V[tab]();
       bind();
+      if (tab === 'website') loadStats();
     }
 
     function bind() {

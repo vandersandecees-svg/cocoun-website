@@ -38,3 +38,22 @@
 .slots button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .95rem; cursor: pointer; }
 .slots button.sel { border-color: var(--sage); background: var(--sage); color: #fff; }
 .legend { font-size: .85rem; color: var(--muted); }
+
+/* Console: websitestatistiek */
+.stats-periode { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.stats-periode .btn.on { background: var(--deep, #2f3b30); color: #fff; border-color: transparent; }
+.stats-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stats-kpi > div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stats-kpi span { display: block; font-size: .85rem; color: var(--muted); }
+.stats-kpi strong { font-family: var(--serif); font-size: 2rem; font-weight: 500; }
+.stats-blok { margin-bottom: 22px; }
+.stats-blok h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.stats-dagen { display: flex; align-items: flex-end; gap: 2px; height: 120px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.stats-dagen span { flex: 1; min-width: 2px; background: var(--gold); border-radius: 2px 2px 0 0; opacity: .85; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 28px; }
+.stats-tabel { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.stats-tabel th { text-align: left; font-weight: 600; color: var(--muted); font-size: .8rem; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.stats-tabel th:last-child, .stats-tabel td:last-child { text-align: right; width: 80px; }
+.stats-tabel td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+.stats-tabel .bar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--line); }
+.stats-tabel .bar span { display: block; height: 4px; border-radius: 2px; background: var(--gold); }
