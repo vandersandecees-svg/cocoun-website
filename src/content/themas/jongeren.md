@@ -3,7 +3,7 @@ title: Therapie voor kinderen en jongeren in Tongeren
 menu: Kinderen & jongeren
 description: Therapie en coaching voor kinderen, jongeren en jongvolwassenen in Tongeren. Faalangst, stress, zelfbeeld, school en studiekeuze. Ouders kunnen de eerste stap zetten.
 intro: Bij Cocoun begeleid ik al vele jaren kinderen en jongeren. De wereld waarin ze opgroeien verandert, maar hun behoefte om zich veilig, gezien en begrepen te voelen blijft.
-image: https://cocoun.be/upload/studiekeuze.png
+image: /images/anne-lize-jongere.webp
 order: 4
 ---
 
