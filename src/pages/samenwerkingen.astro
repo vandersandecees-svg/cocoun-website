@@ -65,15 +65,19 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap narrow" style="text-align:center">
-      <h2>Samenwerken?</h2>
-      <p class="lead">Ben je een school, organisatie of zorgverlener en wil je samenwerken? Ik hoor graag van je.</p>
-      <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/contact/?onderwerp=vraag">Neem contact op</a></div>
+  <section class="cta-band">
+    <div class="wrap">
+      <div><h2>Samenwerken?</h2>
+      <p>Ben je een school, organisatie of zorgverlener en wil je samenwerken? Ik hoor graag van je.</p></div>
+      <a class="btn btn-primary" href="/contact/?onderwerp=vraag">Neem contact op</a>
     </div>
   </section>
   <style is:global>
     .es-mark { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; justify-items: center; gap: 8px; }
+    .cta-band { padding: 28px 0; border-top: 1px solid var(--line); }
+    .cta-band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; }
+    .cta-band h2 { font-size: 1.45rem; margin: 0 0 .15em; }
+    .cta-band p { margin: 0; color: var(--muted); font-size: 1rem; }
     .es-mark small { font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
   </style>
 </Base>
