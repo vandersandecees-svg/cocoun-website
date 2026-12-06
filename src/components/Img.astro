@@ -23,5 +23,5 @@ try {
 const priority = loading === 'eager' ? { fetchpriority: 'high' } : {};
 ---
 {frame
-  ? <figure class="leaf-frame" style={frameStyle}><img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} />{caption && <figcaption>{caption}</figcaption>}</figure>
+  ? <figure class="leaf-frame" style={frameStyle}><span class="leaf-box"><img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} /></span>{caption && <figcaption>{caption}</figcaption>}</figure>
   : <img src={out.src} alt={alt} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} {...out.attrs} {...priority} {...rest} />}
