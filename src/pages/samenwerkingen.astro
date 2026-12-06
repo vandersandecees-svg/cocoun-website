@@ -43,6 +43,7 @@ import Base from '../layouts/Base.astro';
           <li style="font-size:1rem">Voor alle Europese Scholen</li>
           <li style="font-size:1rem">Ervaring met internationale mobiliteit en meertalige gezinnen</li>
         </ul>
+        <div class="es-mark"><svg viewBox="0 0 260 136" width="150" height="78" aria-hidden="true" focusable="false"><g fill="none" stroke="#9c7a43" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#efe3cf" fill-opacity=".55" d="M119.7 106.8A46 46 0 1 1 140.3 106.8L130.0 123.0Z"/><path d="M23.8 92.8A46 46 0 1 1 40.8 104.7L23.0 112.0Z"/><path d="M219.2 104.7A46 46 0 1 1 236.2 92.8L237.0 112.0Z"/><path fill="#fff" d="M110 66C118 50 138 46 152 56C146 72 124 78 110 66Z"/><path d="M110 66C124 65 136 62 152 56"/></g></svg><small>Schola Europaea · Europese Scholen</small></div>
       </div>
     </div>
   </section>
@@ -71,4 +72,8 @@ import Base from '../layouts/Base.astro';
       <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/contact/?onderwerp=vraag">Neem contact op</a></div>
     </div>
   </section>
+  <style is:global>
+    .es-mark { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; justify-items: center; gap: 8px; }
+    .es-mark small { font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+  </style>
 </Base>
