@@ -262,7 +262,7 @@ import '../../styles/portal.css';
         const r = await fetch(`/api/stats?dagen=${statsDagen}`, { cache: 'no-store' });
         const s = r.ok ? await r.json() as Stats : null;
         if (tab !== 'website') return;
-        if (s?.status === 'ok') toonStats(s);
+        if (s?.status === 'ok') toonStats(s, `<p class="muted" style="font-size:.85rem;margin:0 0 12px">Echte cijfers, opgehaald om ${new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })}. Nieuwe bezoeken verschijnen na enkele minuten.</p>`);
         else if (s?.status === 'fout') demo(`De echte cijfers konden niet worden opgehaald (${esc(s.melding ?? '')}).`);
         else demo('De echte bezoekersaantallen verschijnen hier zodra de meting in Vercel aanstaat en gekoppeld is.');
       } catch { if (tab === 'website') demo('De echte bezoekersaantallen verschijnen hier zodra de meting in Vercel aanstaat en gekoppeld is.'); }
