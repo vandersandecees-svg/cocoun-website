@@ -244,3 +244,7 @@ h1, h2, h3, .card h3 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens
 .section.alt .leaf-frame { --leaf-bg: var(--paper-2); }
 .leaf-frame figcaption { margin-top: 16px; font-size: .8rem; color: var(--muted); text-align: left; }
 @media (max-width: 520px) { .leaf-box::before { inset: -8px; } }
+
+/* Donkere sectie vlak boven de (ook donkere) footer: houd ze zichtbaar gescheiden met een lichte band */
+main:has(> .section.deep:last-child) { padding-bottom: 56px; background: var(--paper); }
+main > .section.deep:last-child { padding-bottom: clamp(48px, 6vw, 72px); }
