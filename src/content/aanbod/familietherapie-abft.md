@@ -3,7 +3,7 @@ title: Familietherapie (ABFT) voor jongeren en gezinnen
 menu: Familietherapie (ABFT)
 description: Familietherapie (ABFT) in Tongeren voor jongeren en ouders bij stress, somberheid en spanningen thuis. Werk aan herstel van vertrouwen en betere communicatie.
 intro: Merk je dat je kind of tiener vastloopt? Dat er spanningen zijn thuis of dat jullie elkaar minder goed bereiken?
-image: /images/anne-lize-zetel.webp
+image: /images/oud/abft-slider-abft.webp
 order: 4
 ---
 

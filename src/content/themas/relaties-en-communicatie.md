@@ -3,7 +3,7 @@ title: "Relatietherapie: hulp bij relatie & communicatie"
 menu: Relaties & communicatie
 description: Loop je vast in je relatie of communicatie? Ontdek relatietherapie in Tongeren. Samen werken we aan meer begrip, verbinding en rust.
 intro: Loop je vast in een relatie of merk je dat gesprekken vaak moeizaam verlopen? Heb je het gevoel dat je niet echt begrepen wordt, of dat jullie telkens in dezelfde discussies terechtkomen?
-image: /images/gesprek-koppel.webp
+image: /images/oud/relaties-levenspartners2.webp
 order: 3
 ---
 

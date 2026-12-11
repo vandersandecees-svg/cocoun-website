@@ -3,7 +3,7 @@ title: Trauma- en verliestherapie in Tongeren
 menu: Trauma & verlies
 description: Therapie bij trauma, rouw en verlies in Tongeren. Samen werken aan verwerking en rust. Ook EMDR mogelijk waar dat past.
 intro: Heb je iets ingrijpends meegemaakt dat je blijft achtervolgen? Voel je dat bepaalde herinneringen, gevoelens of reacties moeilijk los te laten zijn?
-image: /images/anne-lize-portret.webp
+image: /images/oud/rouwen.webp
 order: 5
 ---
 

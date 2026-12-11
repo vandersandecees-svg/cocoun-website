@@ -3,7 +3,7 @@ title: Therapie bij stress en angst in Tongeren
 menu: Stress & angst
 description: Last van stress, piekeren of angst? Psychotherapie en coaching in Tongeren voor jongeren en volwassenen. Ook bereikbaar vanuit Limburg en Maastricht.
 intro: Voel je je vaak gespannen, onrustig of overweldigd door piekeren? Heb je het gevoel dat je hoofd maar blijft doorgaan en dat het moeilijk is om echt tot rust te komen?
-image: /images/bos-achtergrond.webp
+image: /images/oud/stress.webp
 order: 1
 ---
 

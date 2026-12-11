@@ -3,7 +3,7 @@ title: Burn-out en depressie therapie in Tongeren & Limburg
 menu: Burn-out & depressie
 description: Begeleiding bij burn-out en depressieve klachten in Tongeren. Voor volwassenen en jongeren uit Limburg en omgeving Maastricht. Stap voor stap naar meer rust en energie.
 intro: Voel je je al een tijd mentaal en lichamelijk uitgeput? Heb je weinig energie, lukt het minder goed om je te concentreren en merk je dat je sneller emotioneel wordt?
-image: /images/therapiegesprek.webp
+image: /images/oud/depressie.webp
 order: 7
 ---
 

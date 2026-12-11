@@ -3,7 +3,7 @@ title: Begeleiding bij ADHD, autisme & hoogbegaafdheid
 menu: Neurodiversiteit
 description: Begeleiding bij ADHD, autisme en hoogbegaafdheid in Tongeren. Ondersteuning op maat met aandacht voor sterktes en uitdagingen.
 intro: Heb je het gevoel dat jij (of je kind) anders denkt, voelt of reageert dan de meeste mensen? Loop je soms vast door prikkels, concentratieproblemen, sterke emoties of verwachtingen van anderen?
-image: /images/oog-achtergrond.webp
+image: /images/oud/neurodiversiteit-ibsr.webp
 order: 6
 ---
 
