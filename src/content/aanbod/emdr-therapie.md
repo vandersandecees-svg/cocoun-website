@@ -3,7 +3,7 @@ title: EMDR-therapie in Tongeren
 menu: EMDR-therapie
 description: EMDR therapie in Tongeren voor het verwerken van trauma, angst en ingrijpende ervaringen. Verminder de emotionele lading van herinneringen en ervaar meer rust.
 intro: EMDR (Eye Movement Desensitization and Reprocessing) is een effectieve therapievorm voor het verwerken van ingrijpende ervaringen.
-image: https://cocoun.be/upload/slider/slider-ppg.JPG
+image: /images/gesprek-zetel.webp
 order: 2
 ---
 

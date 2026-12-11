@@ -3,7 +3,7 @@ title: Trainingen & workshops op maat
 menu: Trainingen & workshops
 description: Teambuilding, studiedagen en workshops op maat voor scholen, teams en organisaties, rond communicatie, welzijn en veerkracht.
 intro: Workshops en studiedagen op maat van jouw school, team of organisatie, waarin interactie centraal staat.
-image: https://cocoun.be/upload/WhatsApp%20Image%202023-11-14%20at%2019.22.11.jpeg
+image: /images/samenwerking-ameno.webp
 order: 3
 ---
 

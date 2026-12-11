@@ -3,7 +3,7 @@ title: Individuele therapie in Tongeren
 menu: Individuele therapie
 description: Individuele therapie in Tongeren voor stress, emoties, zelfbeeld en persoonlijke groei. Krijg inzicht in je patronen en leer anders omgaan met wat je belemmert.
 intro: Soms merk je dat je vastloopt. In je gedachten, in hoe je je voelt, of in patronen die zich blijven herhalen.
-image: https://cocoun.be/upload/voor-wat/42_negatief.png
+image: /images/gesprek-klembord.webp
 order: 1
 ---
 

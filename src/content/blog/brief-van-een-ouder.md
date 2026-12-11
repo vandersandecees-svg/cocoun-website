@@ -1,7 +1,7 @@
 ---
 title: Brief van een ouder
 description: Onze dochter van 17 was tijdens een presentatie op school volledig verkrampt en angstig geworden. Een ouder vertelt over de begeleiding bij Cocoun.
-image: https://cocoun.be/assets/components/phpthumbof/cache/49_Brief_van_ouder.8a29dcc5bfc888ab4dee326f6119777f.png
+image: /images/gesprek-zetel.webp
 order: 2
 ---
 

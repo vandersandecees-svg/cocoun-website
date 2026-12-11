@@ -3,7 +3,7 @@ title: Zelfbeeld verbeteren & omgaan met onzekerheid
 menu: Emoties & zelfbeeld
 description: Last van onzekerheid of een negatief zelfbeeld? Ontdek therapie en coaching in Tongeren. Samen werken we aan meer zelfvertrouwen en rust.
 intro: Voel je je soms onzeker, somber of snel overweldigd door je emoties? Heb je het gevoel dat je niet goed genoeg bent, wat je ook doet?
-image: https://cocoun.be/upload/Emoties_Stress.png
+image: /images/anne-lize.webp
 order: 2
 ---
 

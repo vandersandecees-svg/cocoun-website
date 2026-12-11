@@ -1,7 +1,7 @@
 ---
 title: Soms helpt het gewoon als iemand meekijkt
 description: Soms zit je vast in gedachten, gevoelens of patronen waar je zelf niet goed meer uitkomt. Dan kan het helpen dat iemand met je meekijkt.
-image: https://cocoun.be/assets/galleries/118/53_Untitled_1.png
+image: /images/gesprek-praktijk.webp
 order: 1
 ---
 

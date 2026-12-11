@@ -3,7 +3,7 @@ title: "Workshop: Onder het oppervlak"
 menu: Workshop Onder het oppervlak
 description: Een interactieve workshop rond emotioneel welzijn, verbinding en groepsdynamiek. Voor teams, scholen, verenigingen en groepen.
 intro: Hoe gaat het écht met jouw groep? Een warme, interactieve workshop rond emotioneel welzijn, verbinding en groepsdynamiek.
-image: https://cocoun.be/upload/Lezing.jpeg
+image: /images/oog-achtergrond.webp
 order: 2
 ---
 

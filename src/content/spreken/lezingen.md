@@ -3,7 +3,7 @@ title: Lezingen over mentale gezondheid
 menu: Lezingen
 description: Lezingen voor organisaties, scholen en professionals rond mentale gezondheid, relaties en persoonlijke ontwikkeling. Praktisch, interactief en op maat.
 intro: Geen algemene verhalen, maar lezingen die aansluiten bij jullie praktijk en concrete handvatten bieden waar deelnemers meteen mee aan de slag kunnen.
-image: https://cocoun.be/upload/IMG-20230921-WA0017.jpg
+image: /images/anne-lize-rond.webp
 order: 1
 ---
 
