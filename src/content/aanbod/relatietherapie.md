@@ -28,4 +28,4 @@ Ik zorg voor een veilige en duidelijke structuur waarin beide partners gehoord w
 
 ## Praktisch
 
-Sessies gaan door met beide partners. Indien nodig kunnen we tijdelijk individueel werken. Partnerrelatietherapie kan in Tongeren en ook [in de ZorgToren in Geel](/samenwerkingen/#zorgtoren).
+Sessies gaan door met beide partners. Indien nodig kunnen we tijdelijk individueel werken. Partnerrelatietherapie kan in Tongeren en ook [in de ZorgToren in Geel](/psychotherapie-geel/).

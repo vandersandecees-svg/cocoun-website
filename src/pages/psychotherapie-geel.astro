@@ -1,0 +1,59 @@
+---
+// Aparte pagina voor Geel (ZorgToren), op vraag van Anne-Lize (8 december 2026): beter vindbaar voor cliënten in Geel.
+import Img from '../components/Img.astro';
+import Base from '../layouts/Base.astro';
+import Tarieven from '../components/Tarieven.astro';
+import { site } from '../site';
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Cocoun in Geel (ZorgToren)',
+  description: 'Psychotherapie, EMDR en partnerrelatietherapie in de ZorgToren in Geel, door Anne-Lize Stassen. In het Nederlands, Frans en Engels.',
+  url: 'https://cocoun.be/psychotherapie-geel/', telephone: '+32473778793', email: site.email,
+  areaServed: ['Geel', 'Kempen', 'Antwerpen'],
+  founder: { '@type': 'Person', name: 'Anne-Lize Stassen', jobTitle: 'Psychotherapeut' },
+};
+---
+<Base title="Psychotherapie in Geel: EMDR en partnerrelatietherapie | Cocoun" description="Psychotherapeut in Geel: individuele psychotherapie, EMDR en partnerrelatietherapie in de ZorgToren, door Anne-Lize Stassen van Cocoun. In het Nederlands, Frans en Engels." jsonld={jsonld}>
+  <section class="page-head">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Cocoun in Geel</span>
+        <h1>Psychotherapie in Geel, in de ZorgToren</h1>
+        <p class="lead">In samenwerking met de artsen van de ZorgToren in Geel bied ik er EMDR en partnerrelatietherapie aan. Ik neem de tijd om te luisteren naar wat je meebrengt en samen te kijken welke begeleiding bij jou of bij jullie past.</p>
+        <p><strong>Nederlands · Français · English</strong></p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/?onderwerp=vraag">Maak een afspraak in Geel</a><a class="btn btn-ghost" href="https://zorgtoren.be/" rel="noopener" target="_blank">Bekijk de ZorgToren</a></div>
+      </div>
+      <Img src="https://zorgtoren.be/assets/kerk-zorgtoren.jpg" alt="De omgebouwde kerk van Winkelomheide, nu de ZorgToren in Geel" loading="eager" frame caption="Foto: ZorgToren Geel" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>EMDR</h2>
+        <p>Sommige ingrijpende ervaringen kunnen lang blijven doorwerken. Een herinnering kan je plots weer raken, of je merkt dat bepaalde situaties nog veel spanning oproepen. Met EMDR werken we aan de verwerking van die herinneringen, zodat ze minder zwaar kunnen wegen in je dagelijks leven. We doen dat stap voor stap, op een tempo dat bij jou past.</p>
+        <p><a href="/aanbod/emdr-therapie/">Meer over EMDR therapie →</a></p>
+      </div>
+      <div>
+        <h2>Partnerrelatietherapie</h2>
+        <p>Misschien belanden jullie telkens in dezelfde ruzie, of merken jullie dat je elkaar steeds minder vertelt over wat je echt bezighoudt. In de gesprekken kijken we samen naar wat er tussen jullie gebeurt en wat ieder van jullie op die momenten nodig heeft. Er is ruimte voor jullie beider verhaal. Vanuit mijn systemische manier van werken help ik jullie om terugkerende patronen te herkennen en opnieuw met elkaar in gesprek te komen.</p>
+        <p><a href="/aanbod/relatietherapie/">Meer over partnerrelatietherapie →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Tarieven in Geel</h2>
+      <div style="margin-top:20px"><Tarieven alleen="geel" /></div>
+      <p class="narrow" style="margin:24px auto 0;text-align:center">Veel ziekenfondsen voorzien een gedeeltelijke terugbetaling van psychotherapie. De voorwaarden en bedragen verschillen per ziekenfonds. Ook sommige hospitalisatieverzekeringen voorzien een tegemoetkoming.</p>
+    </div>
+  </section>
+
+  <section class="section deep">
+    <div class="wrap narrow" style="text-align:center">
+      <h2>Een afspraak maken in Geel</h2>
+      <p class="lead">Wil je graag een afspraak maken in Geel of eerst even afstemmen welke begeleiding bij je vraag past? Neem gerust contact op met Cocoun.</p>
+      <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/contact/?onderwerp=vraag" style="background:#d9bd8a;color:#2b2622">Neem contact op</a><a class="btn btn-ghost" style="color:#f4efe6" href="/over-mij/">Over Anne-Lize</a></div>
+    </div>
+  </section>
+</Base>

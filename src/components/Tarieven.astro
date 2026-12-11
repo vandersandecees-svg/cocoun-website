@@ -1,0 +1,24 @@
+---
+// Tarieven van Cocoun (aangeleverd door Anne-Lize, 8 december 2026). Eén plek, gebruikt op Aanbod en op de pagina over Geel.
+interface Props { alleen?: 'tongeren' | 'geel'; }
+const { alleen } = Astro.props;
+const lijsten = [
+  { id: 'tongeren', plaats: 'Tongeren', items: [['Individuele psychotherapie', 75], ['Partnerrelatietherapie', 85], ['EMDR-therapie', 100]] },
+  { id: 'geel', plaats: 'Geel – ZorgToren', items: [['Individuele psychotherapie', 85], ['Partnerrelatietherapie', 100], ['EMDR-therapie', 100]] },
+].filter((l) => !alleen || l.id === alleen);
+---
+<div class="grid grid-center tarieven">
+  {lijsten.map((l) => (
+    <div class="card">
+      <h3>{l.plaats}</h3>
+      <ul class="tarief-lijst">{l.items.map(([naam, prijs]) => <li><span>{naam}</span><strong>€ {prijs}</strong></li>)}</ul>
+      <p class="tarief-duur">per sessie van 60 minuten</p>
+    </div>
+  ))}
+</div>
+<style is:global>
+  .tarief-lijst { list-style: none; padding: 0; margin: 6px 0 0; }
+  .tarief-lijst li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .tarief-lijst strong { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; white-space: nowrap; }
+  .tarieven .tarief-duur { font-size: .9rem; margin-top: 8px; }
+</style>

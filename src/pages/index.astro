@@ -28,7 +28,8 @@ const jsonld = {
     <div class="wrap">
       <div>
         <span class="eyebrow">Psychotherapie & coaching in Tongeren</span>
-        <h1>Samen naar oplossingen zoeken en sterker worden</h1>
+        <h1 class="hero-title">Samen begrijpen wat je raakt, ontdekken wat je nodig hebt en opnieuw verbinding vinden.</h1>
+        <p class="hero-sub">Psychotherapie in Tongeren en Geel, ook online. Nederlands, Français, English.</p>
         <p class="lead">Voel je je gespannen, uitgeput of somber? Pieker je veel, of ben je jezelf wat kwijt? Ik begeleid kinderen, jongeren, volwassenen, koppels en families die ergens vastlopen.</p>
         <div class="btns">
           <a class="btn btn-primary" href="/contact/">Maak een afspraak</a>
@@ -53,7 +54,7 @@ const jsonld = {
 
   <section class="section">
     <div class="wrap split">
-      <Img src={"/images/anne-lize-zetel.webp"} alt="Anne-Lize Stassen in haar praktijk" loading="lazy" frame />
+      <Img src={"/images/anne-lize-10-jaar.webp"} alt="Anne-Lize Stassen viert 10 jaar Cocoun" loading="lazy" frame style="aspect-ratio:4/5;object-fit:cover;object-position:50% 35%" />
       <div>
         <span class="eyebrow">10 jaar Cocoun</span>
         <h2>Ik ben Anne-Lize Stassen</h2>
@@ -64,7 +65,20 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="waar-cocoun-voor-staat">
+    <div class="wrap">
+      <span class="eyebrow">Waarden</span>
+      <h2>Waar Cocoun voor staat</h2>
+      <div class="grid waarden" style="margin-top:28px">
+        <div class="card"><h3>Warmte &amp; verbinding</h3><p class="sub">De mens achter het verhaal.</p><p>Een warme, veilige omgeving waarin je jezelf mag zijn. Met ruimte voor kwetsbaarheid, oprechte betrokkenheid en begrip, zonder oordeel.</p></div>
+        <div class="card"><h3>Ervaring &amp; deskundigheid</h3><p class="sub">Van passie naar beroep.</p><p>Jarenlange ervaring, gespecialiseerde opleidingen en een blijvende nieuwsgierigheid naar de mens. Met evenveel enthousiasme blijven leren en groeien.</p></div>
+        <div class="card"><h3>Internationaal &amp; meertalig</h3><p class="sub">Verbinding over taal- en cultuurgrenzen heen.</p><p>Twintig jaar ervaring binnen een internationale omgeving. Psychotherapie in het Nederlands, Frans en Engels, met oog voor culturele diversiteit.</p></div>
+        <div class="card"><h3>Systemisch &amp; relationeel</h3><p class="sub">De mens én zijn omgeving.</p><p>Aandacht voor onze voorgeschiedenis, hechting, relaties en terugkerende patronen. Samen zoeken naar persoonlijke groei en duurzame verbinding.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <span class="eyebrow">Aanbod</span>
       <h2>Hoe we kunnen samenwerken</h2>
@@ -115,4 +129,10 @@ const jsonld = {
       </div>
     </div>
   </section>
+  <style is:global>
+    .hero-title { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+    .hero-sub { font-weight: 600; color: var(--gold); margin: -.2em 0 1em; font-size: 1.05rem; }
+    .waarden { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .waarden .card .sub { font-family: var(--serif); font-style: italic; color: var(--gold); margin: 0; }
+  </style>
 </Base>
