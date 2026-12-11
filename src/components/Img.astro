@@ -6,7 +6,7 @@ import { getImage } from 'astro:assets';
 interface Props { src: string; alt?: string; width?: number; sizes?: string; class?: string; style?: string; loading?: 'lazy' | 'eager'; frame?: boolean; frameStyle?: string; caption?: string; }
 const { src, alt = '', width = 1200, sizes = '(max-width: 720px) 92vw, 560px', loading = 'lazy', frame = false, frameStyle, caption, ...rest } = Astro.props;
 // Eigen foto's (/images/...) staan ook in src/assets/images, zodat ze verkleind kunnen worden
-const local = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*', { eager: true });
+const local = import.meta.glob<{ default: ImageMetadata }>('../assets/images/**/*', { eager: true });
 const asset = src.startsWith('/images/') ? local['../assets' + src]?.default : undefined;
 let out = { src, attrs: {} as Record<string, any> };
 try {
