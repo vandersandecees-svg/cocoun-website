@@ -1,7 +1,7 @@
 // Praktijkgegevens: één plek om telefoon, adres enz. aan te passen.
 export const site = {
   // Zet op false bij livegang: dan verdwijnt de voorstel-balk en mag Google indexeren.
-  preview: true,
+  preview: false,
   name: 'Cocoun',
   tagline: 'Psychotherapie & coaching in Tongeren',
   owner: 'Anne-Lize Stassen',

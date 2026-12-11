@@ -32,6 +32,14 @@ const i18n = () => ({
         }
         logger.info(`${lang}: ${files.length} pages, ${missing.size} untranslated strings`); if (process.env.I18N_DEBUG) logger.info([...missing].join(" ¦ "));
       }
+      // Vertaalde pagina's ook in de sitemap (de sitemap-integratie kent alleen de Nederlandse pagina's).
+      const sm = join(out, 'sitemap-0.xml');
+      if (existsSync(sm)) {
+        const xml = readFileSync(sm, 'utf8');
+        const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+        const extra = LANGS.flatMap((lang) => locs.map((u) => u.replace(/^(https:\/\/[^/]+)\//, `$1/${lang}/`)));
+        writeFileSync(sm, xml.replace('</urlset>', extra.map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>'));
+      }
     },
   },
 });
@@ -40,6 +48,6 @@ export default defineConfig({
   site: 'https://cocoun.be',
   build: { inlineStylesheets: 'always' },
   trailingSlash: 'always',
-  integrations: [i18n(), sitemap({ filter: (page) => !/\/(intakeformulier|console)\//.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(intakeformulier|console|clientenportaal|404)\//.test(page) }), i18n()],
   image: { domains: ['cocoun.be', 'www.cocoun.be', 'zorgtoren.be', 'www.zorgtoren.be'] },
 });
