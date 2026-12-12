@@ -71,7 +71,7 @@ function segments(html) {
 }
 
 const attrRe = new RegExp(`\\s(${ATTRS.join('|')})="([^"]*)"`, 'g');
-const metaRe = /(<meta\s+(?:name="description"|property="og:(?:title|description)")\s+content=")([^"]*)(")/g;
+const metaRe = /(<meta\s+(?:name="(?:description|keywords)"|property="og:(?:title|description)")\s+content=")([^"]*)(")/g;
 const titleRe = /(<title>)([^<]*)(<\/title>)/;
 
 export function extractUnits(html) {
@@ -101,6 +101,7 @@ export function translatePage(html, dict, lang, missing) {
   out = out.replace(metaRe, (all, a, v, c) => a + tr(v) + c).replace(titleRe, (all, a, v, c) => a + tr(v) + c);
   out = out.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
     .replace(/content="nl_BE"/, `content="${lang === 'fr' ? 'fr_BE' : 'en_GB'}"`)
-    .replace(/(<link rel="canonical" href="https:\/\/cocoun\.be)\//, `$1/${lang}/`);
+    .replace(/(<link rel="canonical" href="https:\/\/cocoun\.be)\//, `$1/${lang}/`)
+    .replace(/(<meta property="og:url" content="https:\/\/cocoun\.be)\//, `$1/${lang}/`);
   return out;
 }

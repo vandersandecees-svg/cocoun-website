@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSy
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, translatePage } from './src/i18n/segment.mjs';
+import { seo } from './src/seo.ts';
+const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 // Builds /en/ and /fr/ copies of every page from the Dutch build, using src/i18n/<lang>.json.
 const i18n = () => ({
@@ -22,6 +24,8 @@ const i18n = () => ({
         const dictFile = new URL(`./src/i18n/${lang}.json`, import.meta.url);
         if (!existsSync(dictFile)) continue;
         const dict = JSON.parse(readFileSync(dictFile, 'utf8'));
+        // Zoekmachinetitels/-beschrijvingen per taal uit src/seo.ts (geen letterlijke vertaling: eigen zoektermen per taal).
+        for (const e of Object.values(seo)) for (const f of ['t', 'd', 'k']) { const nl = e.nl[f].includes('Cocoun') || f !== 't' ? e.nl[f] : `${e.nl[f]} | Cocoun`; dict[esc(nl)] = esc(e[lang][f]); }
         const missing = new Set();
         for (const f of files) {
           const html = readFileSync(join(out, f), 'utf8');
