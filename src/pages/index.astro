@@ -17,8 +17,15 @@ const jsonld = {
   url: 'https://cocoun.be/', image: 'https://cocoun.be/images/anne-lize-welkom.webp', telephone: '+32473778793', email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Herenweg 32', addressLocality: 'Tongeren', postalCode: '3700', addressCountry: 'BE' },
   geo: { '@type': 'GeoCoordinates', latitude: 50.776095, longitude: 5.447944 },
-  areaServed: ['Tongeren', 'Limburg', 'Maastricht'],
-  founder: { '@type': 'Person', name: 'Anne-Lize Stassen', jobTitle: 'Psychotherapeut' },
+  areaServed: ['Tongeren', 'Limburg', 'Geel', 'Kempen', 'Maastricht', 'Luik', 'Visé', 'Brussel'],
+  availableLanguage: ['nl', 'fr', 'en'],
+  priceRange: '€75 - €100',
+  knowsAbout: ['Psychotherapie', 'EMDR', 'Partnerrelatietherapie', 'Familietherapie (ABFT)', 'Cognitieve gedragstherapie', 'Burn-out', 'Angst', 'Trauma', 'Jongeren'],
+  location: [
+    { '@type': 'Place', name: 'Cocoun Tongeren', address: { '@type': 'PostalAddress', streetAddress: 'Herenweg 32', addressLocality: 'Tongeren', postalCode: '3700', addressCountry: 'BE' } },
+    { '@type': 'Place', name: 'Cocoun in de ZorgToren, Geel', url: 'https://cocoun.be/psychotherapie-geel/', address: { '@type': 'PostalAddress', addressLocality: 'Geel', addressCountry: 'BE' } },
+  ],
+  founder: { '@type': 'Person', name: 'Anne-Lize Stassen', jobTitle: 'Psychotherapeut', url: 'https://cocoun.be/over-mij/', knowsLanguage: ['nl', 'fr', 'en'] },
   sameAs: Object.values(site.social),
 };
 ---

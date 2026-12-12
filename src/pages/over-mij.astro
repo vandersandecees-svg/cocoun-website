@@ -11,8 +11,14 @@ const opleidingen = [
   'Schematherapie, Forta Opleidingen',
   'Acceptance and Commitment Therapy (ACT), Forta Opleidingen',
 ];
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Anne-Lize Stassen', jobTitle: 'Psychotherapeut',
+  url: 'https://cocoun.be/over-mij/', image: 'https://cocoun.be/images/anne-lize.webp', knowsLanguage: ['nl', 'fr', 'en'],
+  worksFor: { '@type': 'ProfessionalService', name: 'Cocoun', url: 'https://cocoun.be/' },
+  sameAs: [site.social.linkedin],
+};
 ---
-<Base title="Over Anne-Lize Stassen, psychotherapeut in Tongeren" description="Anne-Lize Stassen, psychotherapeut in Tongeren. Begeleiding voor kinderen, jongeren, volwassenen, koppels en families.">
+<Base title="Over Anne-Lize Stassen, psychotherapeut in Tongeren" jsonld={jsonld} description="Anne-Lize Stassen, psychotherapeut in Tongeren. Begeleiding voor kinderen, jongeren, volwassenen, koppels en families.">
   <section class="page-head">
     <div class="wrap split">
       <div>

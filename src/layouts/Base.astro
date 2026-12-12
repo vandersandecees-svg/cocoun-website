@@ -7,12 +7,18 @@ import { getImage } from 'astro:assets';
 import rondImg from '../assets/images/anne-lize-rond.webp';
 const rond = await getImage({ src: rondImg, width: 240, widths: [120, 240], format: 'webp', quality: 78 });
 import { site, nav } from '../site';
+import { seo } from '../seo';
 
-interface Props { title: string; description: string; image?: string; jsonld?: object; noindex?: boolean; }
-const { title, description, image, jsonld, noindex } = Astro.props;
-const fullTitle = title.includes('Cocoun') ? title : `${title} | Cocoun`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+interface Props { title: string; description: string; keywords?: string; image?: string; jsonld?: object; noindex?: boolean; }
+const { title, image, jsonld, noindex } = Astro.props;
 const path = Astro.url.pathname;
+// Zoekmachinetitel, -beschrijving en trefwoorden komen uit src/seo.ts (per pagina, in drie talen).
+const meta = seo[path]?.nl;
+const metaTitle = meta?.t ?? title;
+const fullTitle = metaTitle.includes('Cocoun') ? metaTitle : `${metaTitle} | Cocoun`;
+const description = meta?.d ?? Astro.props.description;
+const keywords = meta?.k ?? Astro.props.keywords;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? '/images/anne-lize-welkom.webp', Astro.site).href;
 ---
 <!doctype html>
@@ -24,16 +30,21 @@ const ogImage = new URL(image ?? '/images/anne-lize-welkom.webp', Astro.site).hr
   <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  {keywords && <meta name="keywords" content={keywords} />}
   <link rel="canonical" href={canonical} />
   {(site.preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Cocoun" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:locale" content="nl_BE" />
   <link rel="alternate" hreflang="nl" href={canonical} data-lang />
   <link rel="alternate" hreflang="en" href={new URL('/en' + path, Astro.site).href} data-lang />
   <link rel="alternate" hreflang="fr" href={new URL('/fr' + path, Astro.site).href} data-lang />
+  <link rel="alternate" hreflang="x-default" href={canonical} data-lang />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <style is:global>.nav a { white-space: nowrap; } .lang-switch { display: flex; gap: 2px; font-size: .8rem; letter-spacing: .04em; } .lang-switch a { padding: 4px 6px; border-radius: 6px; color: inherit; text-decoration: none; opacity: .65; } .lang-switch a:hover { opacity: 1; } .lang-switch a.on { opacity: 1; font-weight: 700; } .mobile-nav .lang-switch { padding-top: 8px; font-size: .95rem; }</style>
